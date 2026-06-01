@@ -1,0 +1,177 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: code-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - code-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: code-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: db_code_runner
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root@XH2001!
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ../sql/public.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - code-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: code-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - code-network
+
+  master:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile-app
+    container_name: code-master
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: master
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASS: guest
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_code_runner
+      DB_USERNAME: postgres
+      DB_PASSWORD: root@XH2001!
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ""
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - code-network
+
+  worker1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile-app
+    container_name: code-worker-1
+    environment:
+      SPRING_PROFILES_ACTIVE: worker
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASS: guest
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_code_runner
+      DB_USERNAME: postgres
+      DB_PASSWORD: root@XH2001!
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ""
+      DOCKER_HOST: tcp://host.docker.internal:2375
+      DOCKER_TLS_VERIFY: "false"
+      DOCKER_CONTAINER: code-runner
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    volumes:
+      - workspace-data:/workspace
+    restart: unless-stopped
+    networks:
+      - code-network
+
+  worker2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile-app
+    container_name: code-worker-2
+    environment:
+      SPRING_PROFILES_ACTIVE: worker
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASS: guest
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: db_code_runner
+      DB_USERNAME: postgres
+      DB_PASSWORD: root@XH2001!
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ""
+      DOCKER_HOST: tcp://host.docker.internal:2375
+      DOCKER_TLS_VERIFY: "false"
+      DOCKER_CONTAINER: code-runner
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    volumes:
+      - workspace-data:/workspace
+    restart: unless-stopped
+    networks:
+      - code-network
+
+  code-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: code-runner
+    volumes:
+      - workspace-data:/workspace
+    entrypoint: [ "sh", "-c", "trap 'exit 0' SIGTERM; while :; do sleep 86400 & wait; done" ]
+    restart: unless-stopped
+    networks:
+      - code-network
+
+volumes:
+  rabbitmq-data:
+  postgres-data:
+  redis-data:
+  workspace-data:
+
+networks:
+  code-network:
+    driver: bridge

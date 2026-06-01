@@ -1,0 +1,123 @@
+
+### ==================== C ====================
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "c",
+  "code": "#include <stdio.h>\nint main() { printf(\"Hello from C!\"); return 0; }",
+  "args": []
+}
+
+### C 带参数
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "c",
+  "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(int argc, char *argv[]) {\n  for (int i = 1; i < argc; i++) printf(\"arg%d=%s\\n\", i, argv[i]);\n  return 0;\n}",
+  "args": ["hello", "world"]
+}
+
+### ==================== C++ ====================
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "cpp",
+  "code": "#include <iostream>\nint main() { std::cout << \"Hello from C++!\" << std::endl; return 0; }",
+  "args": []
+}
+
+### ==================== Java ====================
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "java",
+  "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Hello from Java!\");\n  }\n}",
+  "args": []
+}
+
+### Java 带参数
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "java",
+  "code": "public class Main {\n  public static void main(String[] args) {\n    for (String arg : args) System.out.println(arg);\n  }\n}",
+  "args": ["foo", "bar"]
+}
+
+### ==================== Python ====================
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "python",
+  "code": "print(\"Hello from Python!\")",
+  "args": []
+}
+
+### Python 带参数
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "python",
+  "code": "import sys\nfor arg in sys.argv[1:]:\n    print(arg)",
+  "args": ["spam", "eggs"]
+}
+
+### ==================== JavaScript ====================
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "javascript",
+  "code": "console.log(\"Hello from JavaScript!\");",
+  "args": []
+}
+
+### JavaScript 带参数
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "javascript",
+  "code": "process.argv.slice(2).forEach(a => console.log(a));",
+  "args": ["a", "b"]
+}
+
+### ==================== Rust ====================
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "rust",
+  "code": "fn main() { println!(\"Hello from Rust!\"); }",
+  "args": []
+}
+
+### ==================== Go ====================
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "go",
+  "code": "package main\nimport \"fmt\"\nfunc main() { fmt.Println(\"Hello from Go!\") }",
+  "args": []
+}
+
+### ==================== .NET (C#) ====================
+POST http://localhost:8080/api/task/create
+Content-Type: application/json
+
+{
+  "language": "dotnet",
+  "code": "Console.WriteLine(\"Hello from C#!\");",
+  "args": []
+}
+
+### ==================== 查询任务结果 ====================
+GET http://localhost:8080/api/task/result/5b2ff268-ca59-4ac0-8cb7-27e4bd97c7d5
