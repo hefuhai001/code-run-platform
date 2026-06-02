@@ -1,12 +1,22 @@
+# ============================================================
+# Master 专属配置 — 任务调度服务器
+# Profile: master
+# 职责: 接收HTTP请求、创建任务、发送到RabbitMQ、查询结果
+# 加载: application.yml → application-master.yml → application-dev.yml
+# ============================================================
+
 server:
   port: 8080
 
 spring:
+  # RabbitMQ 连接（dev/prod 覆盖地址和凭据）
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USER:root}
     password: ${RABBITMQ_PASS:root@XH2001!}
+
+  # 数据源
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:db_code_runner}
     username: ${DB_USERNAME:postgres}
@@ -19,6 +29,8 @@ spring:
       idle-timeout: 600000
       max-lifetime: 1800000
       leak-detection-threshold: 60000
+
+  # Redis（Sa-Token 会话存储）
   data:
     redis:
       host: ${REDIS_HOST:localhost}

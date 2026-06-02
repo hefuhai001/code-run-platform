@@ -26,7 +26,7 @@ import lombok.experimental.Accessors;
 @Getter
 @Setter
 @Accessors(chain = true)
-@TableName(value = "code_task")
+@TableName(value = "code_task", autoResultMap = true)
 @Schema(name = "TaskEntity", description = "")
 public class TaskEntity extends BaseEntity<TaskEntity> {
 

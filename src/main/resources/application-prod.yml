@@ -1,32 +1,27 @@
-docker:
-  host: tcp://115.190.31.221:2376
-  tls-verify: true
-  container-name: code-runner
-  cert-path: classpath:docker-certs
+# ============================================================
+# 生产环境覆盖 — 将连接地址指向生产服务器
+# Profile: prod
+# 用法: master,prod 或 worker,prod
+# 仅覆盖地址和凭据，不重复写连接池等配置（由 master/worker profile 提供）
+# ============================================================
 
 spring:
+  # 数据源 — 指向生产 PostgreSQL
   datasource:
     url: jdbc:postgresql://127.0.0.1:5432/db_code_runner
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:root@XH2001!}
-    driver-class-name: org.postgresql.Driver
-    hikari:
-      maximum-pool-size: 50
-      minimum-idle: 10
-      connection-timeout: 30000
-      idle-timeout: 600000
-      max-lifetime: 1800000
-      leak-detection-threshold: 60000
+
+  # Redis — 指向生产 Redis
   data:
     redis:
       host: 127.0.0.1
       port: 6379
       password:
-      database: 0
-      timeout: 2000ms
-      lettuce:
-        pool:
-          max-active: 200
-          max-idle: 10
-          min-idle: 0
 
+# Docker — 指向生产 Docker（Worker 专属，Master 忽略此项）
+docker:
+  host: tcp://115.190.31.221:2376
+  tls-verify: true
+  container-name: code-runner
+  cert-path: classpath:docker-certs
