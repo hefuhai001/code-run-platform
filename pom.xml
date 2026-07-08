@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.example</groupId>
-    <artifactId>spring-docker-code</artifactId>
+    <artifactId>code-run-platform</artifactId>
     <version>1.0.0</version>
     <name>spring-run-gcc</name>
     <description>spring-run-gcc</description>

@@ -120,4 +120,4 @@ Content-Type: application/json
 }
 
 ### ==================== 查询任务结果 ====================
-GET http://localhost:8080/api/task/result/6ea08b86-7a57-4b28-99ee-d3e9a6f7ea0f
+GET http://localhost:8080/api/task/result/0430fc63-48a8-4c8f-b93b-9aa51fe19930
