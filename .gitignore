@@ -41,3 +41,9 @@ logs/
 *.bak
 *.swp
 *~
+
+# Claude Code / Superpowers
+.worktrees/
+.superpowers/
+.agents/
+skills-lock.json
