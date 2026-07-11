@@ -91,10 +91,12 @@ async function pollResult(exeName: string, maxAttempts = 30) {
     const res = await getTaskResult(exeName)
     const data = res.data.data
 
-    if (data.status === 'completed' || data.status === 'failed' || data.status === 'timeout') {
-      output.status = data.status
-      output.text = data.output || data.error || ''
-      output.isError = data.status !== 'completed' || Boolean(data.error)
+    const status = String(data.status ?? '').toLowerCase()
+
+    if (status === 'completed' || status === 'failed' || status === 'timeout') {
+      output.status = status
+      output.text = data.result || data.output || data.error || ''
+      output.isError = status !== 'completed' || Boolean(data.error)
       return
     }
 
