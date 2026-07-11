@@ -14,6 +14,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
@@ -81,15 +82,15 @@ public class CodeRunServiceImpl implements CodeRunService {
             ));
         }
 
-        return SaResult.data(Map.of(
-                "success", true,
-                "exeName", task.getExeName(),
-                "language", task.getLanguage(),
-                "status", task.getStatus(),
-                "result", task.getResult(),
-                "createTime", task.getCreatedAt(),
-                "updateTime", task.getUpdatedAt()
-        ));
+        Map<String, Object> data = new HashMap<>();
+        data.put("success", true);
+        data.put("exeName", task.getExeName());
+        data.put("language", task.getLanguage());
+        data.put("status", task.getStatus());
+        data.put("result", task.getResult());
+        data.put("createTime", task.getCreatedAt());
+        data.put("updateTime", task.getUpdatedAt());
+        return SaResult.data(data);
     }
 
     @Override
