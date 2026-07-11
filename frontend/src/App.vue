@@ -101,7 +101,7 @@ async function pollResult(exeName: string, maxAttempts = 30) {
     }
 
     if (data.output || data.error) {
-      output.text = data.output || data.error
+      output.text = data.output || data.error || ''
       output.isError = Boolean(data.error)
     }
 
