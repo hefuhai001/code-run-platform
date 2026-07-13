@@ -1,6 +1,6 @@
-package com.hfh.api.mapper;
+package com.hfh.api.modules.runner.mapper;
 
-import com.hfh.api.entity.TaskEntity;
+import com.hfh.api.modules.runner.entity.TaskEntity;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;

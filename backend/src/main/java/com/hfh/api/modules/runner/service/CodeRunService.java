@@ -1,7 +1,7 @@
-package com.hfh.api.service;
+package com.hfh.api.modules.runner.service;
 
-import com.hfh.api.bo.CreateTaskRequest;
-import com.hfh.api.entity.TaskEntity;
+import com.hfh.api.modules.runner.bo.CreateTaskRequest;
+import com.hfh.api.modules.runner.entity.TaskEntity;
 
 import java.util.Map;
 

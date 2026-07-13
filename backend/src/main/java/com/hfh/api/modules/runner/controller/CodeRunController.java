@@ -1,7 +1,7 @@
-package com.hfh.api.controller;
+package com.hfh.api.modules.runner.controller;
 
-import com.hfh.api.bo.CreateTaskRequest;
-import com.hfh.api.service.CodeRunService;
+import com.hfh.api.modules.runner.bo.CreateTaskRequest;
+import com.hfh.api.modules.runner.service.CodeRunService;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.*;

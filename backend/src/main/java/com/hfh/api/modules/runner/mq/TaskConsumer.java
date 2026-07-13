@@ -1,9 +1,8 @@
-package com.hfh.api.mq;
+package com.hfh.api.modules.runner.mq;
 
-import com.hfh.api.core.DockerCodeRunner;
-import com.hfh.api.core.LanguageConfig;
-import com.hfh.api.entity.TaskEntity;
-import com.hfh.api.service.TaskService;
+import com.hfh.api.modules.runner.core.DockerCodeRunner;
+import com.hfh.api.modules.runner.entity.TaskEntity;
+import com.hfh.api.modules.runner.service.TaskService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

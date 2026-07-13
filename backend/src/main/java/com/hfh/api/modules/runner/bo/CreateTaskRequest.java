@@ -1,4 +1,4 @@
-package com.hfh.api.bo;
+package com.hfh.api.modules.runner.bo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

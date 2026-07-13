@@ -1,8 +1,8 @@
-package com.hfh.api.controller;
+package com.hfh.api.modules.runner.controller;
 
-import com.hfh.api.entity.TaskEntity;
-import com.hfh.api.mapper.TaskMapper;
-import com.hfh.api.service.TaskService;
+import com.hfh.api.modules.runner.entity.TaskEntity;
+import com.hfh.api.modules.runner.mapper.TaskMapper;
+import com.hfh.api.modules.runner.service.TaskService;
 import cn.dev33.satoken.util.SaResult;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;

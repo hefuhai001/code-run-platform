@@ -1,4 +1,4 @@
-package com.hfh.api.core;
+package com.hfh.api.modules.runner.core;
 
 import com.github.dockerjava.api.DockerClient;
 import org.springframework.beans.factory.annotation.Autowired;

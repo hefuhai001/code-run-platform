@@ -1,4 +1,4 @@
-package com.hfh.api.mq;
+package com.hfh.api.modules.runner.mq;
 
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.core.QueueBuilder;

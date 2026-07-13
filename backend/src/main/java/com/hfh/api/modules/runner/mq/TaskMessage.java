@@ -1,4 +1,4 @@
-package com.hfh.api.mq;
+package com.hfh.api.modules.runner.mq;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

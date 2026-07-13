@@ -1,4 +1,6 @@
-package com.hfh.api.core;
+package com.hfh.api.modules.runner.core;
+
+import lombok.Getter;
 
 import java.util.List;
 
@@ -13,6 +15,7 @@ import java.util.List;
  *   {subDir}   - 子目录路径（用于需要独立工作目录的语言，如Java）
  * </p>
  */
+@Getter
 public enum LanguageConfig {
 
     C(
@@ -99,13 +102,6 @@ public enum LanguageConfig {
         this.runTemplate = runTemplate;
         this.errorKeywords = errorKeywords;
     }
-
-    public String getLanguage() { return language; }
-    public String getExtension() { return extension; }
-    public boolean isUseSubDir() { return useSubDir; }
-    public String getCompileTemplate() { return compileTemplate; }
-    public String getRunTemplate() { return runTemplate; }
-    public List<String> getErrorKeywords() { return errorKeywords; }
 
     /** 是否需要编译 */
     public boolean isCompiled() { return compileTemplate != null; }

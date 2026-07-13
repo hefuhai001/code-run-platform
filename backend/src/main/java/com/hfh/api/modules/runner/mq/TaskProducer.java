@@ -1,4 +1,4 @@
-package com.hfh.api.mq;
+package com.hfh.api.modules.runner.mq;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

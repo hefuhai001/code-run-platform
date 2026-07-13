@@ -1,4 +1,4 @@
-package com.hfh.api.entity;
+package com.hfh.api.modules.runner.entity;
 
 import com.hfh.api.base.BaseEntity;
 import com.hfh.api.handler.StringListTypeHandler;

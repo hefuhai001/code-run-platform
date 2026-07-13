@@ -1,9 +1,8 @@
-package com.hfh.api.service.impl;
+package com.hfh.api.modules.runner.service.impl;
 
-import com.hfh.api.entity.TaskEntity;
-import com.hfh.api.mapper.TaskMapper;
-import com.hfh.api.service.TaskService;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.hfh.api.modules.runner.entity.TaskEntity;
+import com.hfh.api.modules.runner.mapper.TaskMapper;
+import com.hfh.api.modules.runner.service.TaskService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.AllArgsConstructor;

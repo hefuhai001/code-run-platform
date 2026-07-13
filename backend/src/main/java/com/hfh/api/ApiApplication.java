@@ -10,7 +10,7 @@ import static cn.dev33.satoken.SaManager.log;
 
 @EnableAsync
 @SpringBootApplication
-@MapperScan("com.hfh.api.mapper")
+@MapperScan("com.hfh.api.**.mapper")
 public class ApiApplication {
 
     public static void main(String[] args) {
