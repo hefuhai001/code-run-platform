@@ -47,3 +47,4 @@ logs/
 .superpowers/
 .agents/
 skills-lock.json
+.idea/
