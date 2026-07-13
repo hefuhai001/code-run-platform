@@ -40,9 +40,29 @@ spring:
           max-idle: 10
           min-idle: 0
 
+  mail:
+    host: smtp.163.com
+    port: 994
+    username: 18365404517@163.com
+    password: NPRDDKVXCLILSNQP
+    protocol: smtps
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          ssl:
+            enable: true
+          starttls:
+            enable: true
+        debug: true
+
 # Docker（Worker 专属，Master 忽略此项）
 docker:
   host: ${DOCKER_HOST:tcp://172.19.75.227:2375}
   tls-verify: ${DOCKER_TLS_VERIFY:false}
   container-name: ${DOCKER_CONTAINER:code-runner}
   cert-path: ${DOCKER_CERT_PATH:classpath:docker-certs}
+
+geetest:
+  captcha-id: ${GEETEST_CAPTCHA_ID:}
+  captcha-key: ${GEETEST_CAPTCHA_KEY:}

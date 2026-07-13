@@ -1,0 +1,36 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import Login from '../views/Login.vue'
+import Register from '../views/Register.vue'
+import Home from '../views/Home.vue'
+
+const routes = [
+  { path: '/login', name: 'Login', component: Login, meta: { public: true } },
+  { path: '/register', name: 'Register', component: Register, meta: { public: true } },
+  { path: '/', name: 'Home', component: Home },
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+})
+
+router.beforeEach((to, _from, next) => {
+  const token = localStorage.getItem('token')
+  const isPublic = to.meta.public as boolean
+
+  // 已登录用户访问登录/注册页，重定向到首页
+  if (isPublic && token) {
+    next('/')
+    return
+  }
+
+  // 未登录用户访问非公开页，重定向到登录页
+  if (!isPublic && !token) {
+    next('/login')
+    return
+  }
+
+  next()
+})
+
+export default router

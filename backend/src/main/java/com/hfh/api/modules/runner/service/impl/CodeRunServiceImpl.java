@@ -8,6 +8,7 @@ import com.hfh.api.modules.runner.mq.TaskProducer;
 import com.hfh.api.modules.runner.service.CodeRunService;
 import com.hfh.api.modules.runner.service.TaskService;
 import com.hfh.api.modules.runner.service.WorkerRegistryService;
+import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,6 +56,7 @@ public class CodeRunServiceImpl implements CodeRunService {
         String baseName = UUID.randomUUID().toString();
 
         TaskEntity task = new TaskEntity();
+        task.setUserId(StpUtil.getLoginIdAsLong());
         task.setExeName(baseName);
         task.setLanguage(language);
         task.setCode(source);

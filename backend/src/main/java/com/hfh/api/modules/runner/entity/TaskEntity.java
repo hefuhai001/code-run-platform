@@ -33,6 +33,9 @@ public class TaskEntity extends BaseEntity<TaskEntity> {
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
+    @TableField("user_id")
+    private Long userId;
+
     @TableField(value = "exe_name")
     private String exeName;
 
