@@ -81,6 +81,7 @@ watch(() => props.language, () => {
 
 watch(() => props.readonly, (readonly) => {
   if (!view) return
+  // @ts-ignore
   view.dispatch({ effects: EditorView.editable.of(!readonly) })
 })
 

@@ -4,55 +4,7 @@ import { message } from 'ant-design-vue'
 import { PlayCircleOutlined, ReloadOutlined } from '@ant-design/icons-vue'
 import CodeEditor from './components/CodeEditor.vue'
 import { createTask, getTaskResult } from './api/task'
-
-interface LanguageOption {
-  value: string
-  label: string
-  defaultCode: string
-}
-
-const languages: LanguageOption[] = [
-  {
-    value: 'c',
-    label: 'C',
-    defaultCode: '#include <stdio.h>\n\nint main() {\n    printf("Hello from C!\\n");\n    return 0;\n}',
-  },
-  {
-    value: 'cpp',
-    label: 'C++',
-    defaultCode: '#include <iostream>\n\nint main() {\n    std::cout << "Hello from C++!" << std::endl;\n    return 0;\n}',
-  },
-  {
-    value: 'java',
-    label: 'Java',
-    defaultCode: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello from Java!");\n    }\n}',
-  },
-  {
-    value: 'python',
-    label: 'Python',
-    defaultCode: 'print("Hello from Python!")',
-  },
-  {
-    value: 'javascript',
-    label: 'JavaScript',
-    defaultCode: 'console.log("Hello from JavaScript!");',
-  },
-  {
-    value: 'rust',
-    label: 'Rust',
-    defaultCode: 'fn main() {\n    println!("Hello from Rust!");\n}',
-  },
-  {
-    value: 'go',
-    label: 'Go',
-    defaultCode: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello from Go!")\n}',
-  },
-  {
-    value: 'dotnet',
-    label: 'C#',
-    defaultCode: 'Console.WriteLine("Hello from C#!");',
-  },
-]
+import { languages, type LanguageOption } from './config/languages'
 
 const currentLanguage = ref('python')
 const code = ref(languages.find((l) => l.value === currentLanguage.value)?.defaultCode || '')
