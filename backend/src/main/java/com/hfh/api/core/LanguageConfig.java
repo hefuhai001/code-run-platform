@@ -60,7 +60,7 @@ public enum LanguageConfig {
     DOTNET(
             "dotnet", ".cs", false,
             null,
-            "su nobody -s /bin/sh -c 'dotnet-script {srcFile} {args}'",
+            "su nobody -s /bin/sh -c '/usr/local/bin/dotnet-script {srcFile} {args}'",
             List.of("error:", "Error:", "ERROR")
     ),
 
