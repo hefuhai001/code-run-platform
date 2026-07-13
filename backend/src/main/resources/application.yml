@@ -6,7 +6,7 @@
 
 spring:
   application:
-    name: code-app
+    name: backend
   profiles:
     active: dev
 
@@ -74,8 +74,8 @@ sa-token:
 # MyBatis-Plus
 mybatis-plus:
   mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: asia.hfh.code.sys.entity
-  type-handlers-package: asia.hfh.code.gcc.handler
+  type-aliases-package: com.hfh.api.sys.entity
+  type-handlers-package: com.hfh.api.gcc.handler
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
@@ -96,7 +96,7 @@ springdoc:
   group-configs:
     - group: '用户端'
       paths-to-match: '/**'
-      packages-to-scan: asia.hfh.code.controller
+      packages-to-scan: com.hfh.api.controller
 
 knife4j:
   enable: true
@@ -108,13 +108,3 @@ knife4j:
     enable: true
     username: 1
     password: 1
-
-# 日志
-logging:
-  file:
-    name: app.log
-  logback:
-    rollingpolicy:
-      max-file-size: 100MB
-      max-history: 30
-      total-size-cap: 3GB

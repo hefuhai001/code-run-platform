@@ -12,12 +12,12 @@ spring:
     username: ${RABBITMQ_USER:root}
     password: ${RABBITMQ_PASS:root@XH2001!}
 
-  # PostgreSQL
+  # MySQL
   datasource:
-    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${DB_NAME:db_code_runner}
-    username: ${DB_USERNAME:postgres}
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:db_code_runner}?useUnicode=true\u0026characterEncoding=utf8\u0026serverTimezone=Asia/Shanghai\u0026useSSL=false
+    username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:root@XH2001!}
-    driver-class-name: org.postgresql.Driver
+    driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 50
       minimum-idle: 10
