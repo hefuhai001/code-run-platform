@@ -1,11 +1,11 @@
 package com.hfh.api.modules.runner.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.hfh.api.modules.runner.entity.TaskEntity;
 import com.hfh.api.modules.runner.mapper.TaskMapper;
 import com.hfh.api.modules.runner.service.TaskService;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import lombok.AllArgsConstructor;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -15,52 +15,45 @@ import java.util.List;
  * <p>
  * 任务表 服务实现类
  * </p>
- *
- * @author xiaoHe
- * @since 2025-12-07
  */
-@AllArgsConstructor
 @Service
 public class TaskServiceImpl extends ServiceImpl<TaskMapper, TaskEntity> implements TaskService {
 
-    final private TaskMapper taskMapper;
-
     @Override
     public TaskEntity createTask(TaskEntity task) {
-        task.setCreatedAt(new Date());
-        task.setUpdatedAt(new Date());
-        this.save(task);
+        save(task);
         return task;
     }
 
     @Override
     public TaskEntity updateTask(Long id, TaskEntity task) {
         task.setId(id);
-        task.setUpdatedAt(new Date());
-        this.updateById(task);
-        return task;
+        updateById(task);
+        return getById(id);
     }
 
     @Override
     public boolean deleteTask(Long id) {
-        return this.removeById(id);
+        return removeById(id);
     }
 
     @Override
     public TaskEntity getTaskDetail(Long id) {
-        return taskMapper.getTaskDetail(id);
+        return getById(id);
     }
 
     @Override
     public Page<TaskEntity> getTaskPage(Integer pageNum, Integer pageSize) {
-        long total = taskMapper.countTask();
-        long offset = (pageNum - 1L) * pageSize;
-        List<TaskEntity> records = taskMapper.selectTaskPage(offset, pageSize);
-
-        Page<TaskEntity> page = new Page<>(pageNum, pageSize);
-        page.setRecords(records);
-        page.setTotal(total);
-        return page;
+        return page(new Page<>(pageNum, pageSize), new QueryWrapper<>());
     }
 
+    /**
+     * 查询指定状态且超过指定时间的任务
+     */
+    public List<TaskEntity> listTimeoutTasks(String status, long timeoutSeconds) {
+        long timeoutMillis = System.currentTimeMillis() - timeoutSeconds * 1000;
+        return baseMapper.selectList(new QueryWrapper<TaskEntity>()
+                .eq("status", status)
+                .lt("created_at", new Date(timeoutMillis)));
+    }
 }

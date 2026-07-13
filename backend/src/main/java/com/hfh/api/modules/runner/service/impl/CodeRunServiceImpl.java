@@ -7,6 +7,7 @@ import com.hfh.api.modules.runner.mq.TaskMessage;
 import com.hfh.api.modules.runner.mq.TaskProducer;
 import com.hfh.api.modules.runner.service.CodeRunService;
 import com.hfh.api.modules.runner.service.TaskService;
+import com.hfh.api.modules.runner.service.WorkerRegistryService;
 import cn.dev33.satoken.util.SaResult;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +29,9 @@ public class CodeRunServiceImpl implements CodeRunService {
     @Autowired
     private TaskService taskService;
 
+    @Autowired
+    private WorkerRegistryService workerRegistryService;
+
     @Override
     public Map<String, Object> createAndExecuteTask(CreateTaskRequest req) {
         String source = req.getCode();
@@ -38,6 +42,13 @@ public class CodeRunServiceImpl implements CodeRunService {
             return SaResult.data(Map.of(
                     "success", false,
                     "message", "不支持的语言: " + language
+            ));
+        }
+
+        if (!workerRegistryService.hasOnlineWorker()) {
+            return SaResult.data(Map.of(
+                    "success", false,
+                    "message", "当前没有 Worker 在线，请稍后重试"
             ));
         }
 

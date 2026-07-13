@@ -5,10 +5,12 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.scheduling.annotation.EnableAsync;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 import static cn.dev33.satoken.SaManager.log;
 
 @EnableAsync
+@EnableScheduling
 @SpringBootApplication
 @MapperScan("com.hfh.api.**.mapper")
 public class ApiApplication {

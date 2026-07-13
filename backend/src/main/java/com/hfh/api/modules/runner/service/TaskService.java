@@ -4,6 +4,8 @@ import com.hfh.api.modules.runner.entity.TaskEntity;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+import java.util.List;
+
 /**
  * <p>
  * 任务表 服务类
@@ -55,5 +57,14 @@ public interface TaskService extends IService<TaskEntity> {
      * @return Task分页列表
      */
     Page<TaskEntity> getTaskPage(Integer pageNum, Integer pageSize);
+
+    /**
+     * 查询指定状态且超过指定时间的任务
+     *
+     * @param status         任务状态
+     * @param timeoutSeconds 超时秒数
+     * @return 超时任务列表
+     */
+    List<TaskEntity> listTimeoutTasks(String status, long timeoutSeconds);
 
 }

@@ -44,6 +44,7 @@ const TASK_STATUS_MAP: Record<string, TaskStatusMeta> = {
   completed: { label: '执行完成', color: 'green', isError: false, finished: true },
   failed: { label: '执行失败', color: 'red', isError: true, finished: true },
   error: { label: '执行异常', color: 'red', isError: true, finished: true },
+  no_worker: { label: '无 Worker 在线', color: 'orange', isError: true, finished: true },
   timeout: { label: '查询超时', color: 'orange', isError: true, finished: true },
 }
 
@@ -105,7 +106,17 @@ async function runCode() {
       args: parseArgs(argsInput.value),
     })
 
-    const exeName = res.data.data?.exeName
+    const taskData = res.data.data
+    if (!taskData?.success) {
+      const noWorkerMeta = getTaskStatusMeta('no_worker')
+      output.status = noWorkerMeta.label
+      output.isError = noWorkerMeta.isError
+      output.text = taskData?.message || '任务创建失败'
+      message.warning(output.text)
+      return
+    }
+
+    const exeName = taskData?.exeName
     if (!exeName) {
       throw new Error('未获取到任务标识')
     }
