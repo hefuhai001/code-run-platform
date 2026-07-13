@@ -49,11 +49,11 @@ public class TaskConsumer {
                 task.setStatus("COMPLETED");
             } else {
                 task.setResult(result.getOutput());
-                task.setStatus("ERROR");
+                task.setStatus("FAILED");
             }
         } catch (Exception e) {
             task.setResult("执行异常: " + e.getMessage());
-            task.setStatus("ERROR");
+            task.setStatus("FAILED");
         }
 
         task.setUpdatedAt(new Date(System.currentTimeMillis()));

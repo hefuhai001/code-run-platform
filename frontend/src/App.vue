@@ -79,6 +79,26 @@ function handleLanguageChange(value: string) {
   }
 }
 
+interface TaskStatusMeta {
+  label: string
+  color: 'red' | 'green' | 'blue' | 'orange' | 'default'
+  isError: boolean
+  finished: boolean
+}
+
+const TASK_STATUS_MAP: Record<string, TaskStatusMeta> = {
+  created: { label: '待执行', color: 'default', isError: false, finished: false },
+  running: { label: '运行中', color: 'blue', isError: false, finished: false },
+  completed: { label: '执行完成', color: 'green', isError: false, finished: true },
+  failed: { label: '执行失败', color: 'red', isError: true, finished: true },
+  error: { label: '执行异常', color: 'red', isError: true, finished: true },
+  timeout: { label: '查询超时', color: 'orange', isError: true, finished: true },
+}
+
+function getTaskStatusMeta(status: string): TaskStatusMeta {
+  return TASK_STATUS_MAP[status.toLowerCase()] || { label: status, color: 'default', isError: false, finished: false }
+}
+
 function parseArgs(input: string): string[] {
   return input
     .split('\n')
@@ -92,11 +112,12 @@ async function pollResult(exeName: string, maxAttempts = 30) {
     const data = res.data.data
 
     const status = String(data.status ?? '').toLowerCase()
+    const meta = getTaskStatusMeta(status)
 
-    if (status === 'completed' || status === 'failed' || status === 'timeout') {
-      output.status = status
+    if (meta.finished) {
+      output.status = meta.label
       output.text = data.result || data.output || data.error || ''
-      output.isError = status !== 'completed' || Boolean(data.error)
+      output.isError = meta.isError || Boolean(data.error)
       return
     }
 
@@ -107,9 +128,10 @@ async function pollResult(exeName: string, maxAttempts = 30) {
 
     await new Promise((resolve) => setTimeout(resolve, 1000))
   }
-  output.status = 'timeout'
+  const timeoutMeta = getTaskStatusMeta('timeout')
+  output.status = timeoutMeta.label
   output.text = '查询结果超时，请稍后重试。'
-  output.isError = true
+  output.isError = timeoutMeta.isError
 }
 
 async function runCode() {
@@ -121,7 +143,8 @@ async function runCode() {
   loading.value = true
   output.text = '运行中...'
   output.isError = false
-  output.status = 'running'
+  const runningMeta = getTaskStatusMeta('running')
+  output.status = runningMeta.label
 
   try {
     const res = await createTask({
@@ -137,8 +160,9 @@ async function runCode() {
 
     await pollResult(exeName)
   } catch (err: any) {
-    output.status = 'failed'
-    output.isError = true
+    const failedMeta = getTaskStatusMeta('failed')
+    output.status = failedMeta.label
+    output.isError = failedMeta.isError
     output.text = err?.response?.data?.message || err.message || '运行失败'
     message.error(output.text)
   } finally {
@@ -216,7 +240,7 @@ function reset() {
           <div class="flex-1 bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col min-h-0">
             <div class="flex items-center justify-between mb-2">
               <div class="font-medium">运行结果</div>
-              <a-tag v-if="output.status" :color="output.isError ? 'red' : output.status === 'completed' ? 'green' : 'blue'">
+              <a-tag v-if="output.status" :color="output.isError ? 'red' : output.status === '执行完成' ? 'green' : 'blue'">
                 {{ output.status }}
               </a-tag>
             </div>
