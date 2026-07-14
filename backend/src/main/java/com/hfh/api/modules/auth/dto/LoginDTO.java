@@ -12,6 +12,15 @@ public class LoginDTO {
     @NotBlank(message = "用户名或邮箱不能为空")
     private String account;
 
-    @NotBlank(message = "密码不能为空")
     private String password;
+
+    /**
+     * 登录方式：password 或 email_code
+     */
+    private String type = "password";
+
+    /**
+     * 邮箱验证码（邮箱验证码登录时必填）
+     */
+    private String code;
 }

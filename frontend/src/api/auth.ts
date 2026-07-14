@@ -25,7 +25,9 @@ api.interceptors.response.use(
   }
 )
 
-export const sendEmailCode = (data: any) => api.post('/auth/email-code', data)
+export const sendEmailCode = (data: any) => api.post('/captcha/email/send', data)
+export const getSliderCaptcha = () => api.get('/captcha/slider')
+export const verifySlider = (data: any) => api.post('/captcha/slider/verify', data)
 export const register = (data: any) => api.post('/auth/register', data)
 export const login = (data: any) => api.post('/auth/login', data)
 export const getUserInfo = () => api.get('/auth/info')
