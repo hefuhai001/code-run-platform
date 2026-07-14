@@ -48,3 +48,5 @@ logs/
 .agents/
 skills-lock.json
 .idea/
+node_modules/
+

@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '../stores/user'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
 import Home from '../views/Home.vue'
@@ -15,17 +16,17 @@ const router = createRouter({
 })
 
 router.beforeEach((to, _from, next) => {
-  const token = localStorage.getItem('token')
+  const userStore = useUserStore()
   const isPublic = to.meta.public as boolean
 
   // 已登录用户访问登录/注册页，重定向到首页
-  if (isPublic && token) {
+  if (isPublic && userStore.isLoggedIn) {
     next('/')
     return
   }
 
   // 未登录用户访问非公开页，重定向到登录页
-  if (!isPublic && !token) {
+  if (!isPublic && !userStore.isLoggedIn) {
     next('/login')
     return
   }
