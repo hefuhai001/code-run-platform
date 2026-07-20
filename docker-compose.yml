@@ -29,8 +29,6 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root@XH2001!}
       MYSQL_DATABASE: ${MYSQL_DATABASE:-db_code_runner}
-      MYSQL_USER: ${MYSQL_USER:-root}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-root@XH2001!}
     volumes:
       - mysql-data:/var/lib/mysql
       - ./mysql/db_code_runner.sql:/docker-entrypoint-initdb.d/init.sql:ro
@@ -61,9 +59,10 @@ services:
       - codenet
 
   workspace:
-    build:
-      context: ./workspace
-      dockerfile: Dockerfile
+    # build:
+    #   context: ./workspace
+    #   dockerfile: Dockerfile
+    image: code-workspace:latest
     container_name: code-workspace
     hostname: workspace
     volumes:
@@ -82,7 +81,7 @@ services:
     ports:
       - "${MASTER_PORT:-8080}:8080"
     environment:
-      SPRING_PROFILES_ACTIVE: master
+      SPRING_PROFILES_ACTIVE: master,dev
       RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
       RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
       RABBITMQ_USER: ${RABBITMQ_USER:-guest}
@@ -94,7 +93,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-root@XH2001!}
       REDIS_HOST: ${REDIS_HOST:-redis}
       REDIS_PORT: ${REDIS_PORT:-6379}
-      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-root@XH2001!}
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -113,7 +112,7 @@ services:
     container_name: code-worker
     hostname: worker
     environment:
-      SPRING_PROFILES_ACTIVE: worker
+      SPRING_PROFILES_ACTIVE: worker,dev
       SERVER_PORT: 8081
       RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
       RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
@@ -126,10 +125,10 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-root@XH2001!}
       REDIS_HOST: ${REDIS_HOST:-redis}
       REDIS_PORT: ${REDIS_PORT:-6379}
-      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-root@XH2001!}
       DOCKER_HOST: ${DOCKER_HOST:-tcp://host.docker.internal:2375}
       DOCKER_TLS_VERIFY: ${DOCKER_TLS_VERIFY:-false}
-      DOCKER_CONTAINER: ${DOCKER_CONTAINER:-workspace}
+      DOCKER_CONTAINER: ${DOCKER_CONTAINER:-code-workspace}
       DOCKER_CERT_PATH: ${DOCKER_CERT_PATH:-classpath:docker-certs}
     extra_hosts:
       - "host.docker.internal:host-gateway"

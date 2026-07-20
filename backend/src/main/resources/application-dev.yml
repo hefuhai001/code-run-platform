@@ -14,7 +14,7 @@ spring:
 
   # MySQL
   datasource:
-    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:db_code_runner}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:db_code_runner}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:root@XH2001!}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -60,7 +60,7 @@ spring:
 docker:
   host: ${DOCKER_HOST:tcp://172.19.75.227:2375}
   tls-verify: ${DOCKER_TLS_VERIFY:false}
-  container-name: ${DOCKER_CONTAINER}
+  container-name: ${DOCKER_CONTAINER:code-workspace}
   cert-path: ${DOCKER_CERT_PATH:classpath:docker-certs}
 
 geetest:

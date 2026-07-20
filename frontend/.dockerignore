@@ -62,5 +62,4 @@ README.md
 # 其他不需要的文件
 eslint.config.*
 prettier.config.*
-tsconfig.node.json
 
