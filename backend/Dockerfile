@@ -4,11 +4,11 @@ FROM maven:3.9-eclipse-temurin-25-alpine AS builder
 WORKDIR /build
 
 # 复制 pom 并下载依赖，提高缓存命中率
-COPY pom.xml ./
+COPY ../a/pom.xml ./
 RUN mvn dependency:go-offline -q || true
 
 # 复制源码并打包
-COPY src ./src
+COPY ../a/src ./src
 RUN mvn clean package -DskipTests -q
 
 # 阶段二：运行镜像

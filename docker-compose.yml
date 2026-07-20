@@ -75,8 +75,8 @@ services:
 
   master:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: a
+      dockerfile: backend/Dockerfile
     container_name: code-master
     hostname: master
     ports:
@@ -108,8 +108,8 @@ services:
 
   worker:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: a
+      dockerfile: backend/Dockerfile
     container_name: code-worker
     hostname: worker
     environment:

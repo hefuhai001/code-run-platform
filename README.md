@@ -313,4 +313,4 @@ pnpm install --shamefully-hoist
 
 ---
 
-如有问题，请查看 [后端 README](backend/README.md) 或 [前端 README](frontend/README.md)，或联系项目维护者。
+如有问题，请查看 [后端 README](v/README.md) 或 [前端 README](frontend/README.md)，或联系项目维护者。
