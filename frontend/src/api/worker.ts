@@ -35,9 +35,9 @@ export interface TaskResultResponse {
 }
 
 export function createTask(payload: CreateTaskPayload) {
-  return api.post<CreateTaskResponse>('/task/create', payload)
+  return api.post<CreateTaskResponse>('/worker/create', payload)
 }
 
 export function getTaskResult(exeName: string) {
-  return api.get<TaskResultResponse>(`/task/result/${exeName}`)
+  return api.get<TaskResultResponse>(`/worker/result/${exeName}`)
 }

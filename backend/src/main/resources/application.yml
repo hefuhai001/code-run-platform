@@ -96,7 +96,7 @@ springdoc:
   group-configs:
     - group: '用户端'
       paths-to-match: '/**'
-      packages-to-scan: com.hfh.api.controller
+      packages-to-scan: com.hfh.api.modules
 
 knife4j:
   enable: true
