@@ -121,22 +121,10 @@ cd backend
 ./mvnw spring-boot:run -D"spring-boot.run.profiles"=master,dev
 ```
 
-或使用系统 Maven：
-
-```bash
-mvn spring-boot:run -D"spring-boot.run.profiles"=master,dev
-```
-
 #### Windows（PowerShell）
 
 ```powershell
 .\mvnw.cmd spring-boot:run -D"spring-boot.run.profiles"=master,dev
-```
-
-#### Windows（CMD）
-
-```cmd
-mvnw.cmd spring-boot:run -D"spring-boot.run.profiles"=master,dev
 ```
 
 ### 3. 使用 Maven 启动 Worker
@@ -153,12 +141,6 @@ mvnw.cmd spring-boot:run -D"spring-boot.run.profiles"=master,dev
 
 ```powershell
 .\mvnw.cmd spring-boot:run -D"spring-boot.run.profiles"=worker,dev -D"spring-boot.run.arguments"=--server.port=8081
-```
-
-#### Windows（CMD）
-
-```cmd
-mvnw.cmd spring-boot:run -D"spring-boot.run.profiles"=worker,dev -D"spring-boot.run.arguments"=--server.port=8081
 ```
 
 ### 4. 使用 IDEA 启动（推荐）

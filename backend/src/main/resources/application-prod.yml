@@ -60,5 +60,5 @@ spring:
 docker:
   host: ${DOCKER_HOST:tcp://115.190.31.221:2376}
   tls-verify: ${DOCKER_TLS_VERIFY:true}
-  container-name: ${DOCKER_CONTAINER:code-runner}
+  container-name: ${DOCKER_CONTAINER}
   cert-path: ${DOCKER_CERT_PATH:classpath:docker-certs}

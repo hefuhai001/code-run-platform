@@ -21,7 +21,7 @@ services:
       - codenet
 
   mysql:
-    image: mysql:8.0
+    image: mysql:8.0.45
     container_name: code-mysql
     hostname: mysql
     ports:
@@ -44,7 +44,7 @@ services:
       - codenet
 
   redis:
-    image: redis:7-alpine
+    image: redis:8.4.0-alpine
     container_name: code-redis
     hostname: redis
     ports:
@@ -75,8 +75,8 @@ services:
 
   master:
     build:
-      context: a
-      dockerfile: backend/Dockerfile
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: code-master
     hostname: master
     ports:
@@ -108,8 +108,8 @@ services:
 
   worker:
     build:
-      context: a
-      dockerfile: backend/Dockerfile
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: code-worker
     hostname: worker
     environment:
