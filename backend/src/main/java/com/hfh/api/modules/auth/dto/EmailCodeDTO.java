@@ -14,6 +14,6 @@ public class EmailCodeDTO {
     @Email(message = "邮箱格式不正确")
     private String email;
 
-    @NotBlank(message = "滑块验证票据不能为空")
-    private String captchaTicket;
+    @NotBlank(message = "滑块验证token不能为空")
+    private String captchaToken;
 }

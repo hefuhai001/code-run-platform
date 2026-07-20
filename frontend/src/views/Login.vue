@@ -2,34 +2,61 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
-import { UserOutlined, LockOutlined } from '@ant-design/icons-vue'
+import { UserOutlined, LockOutlined, SafetyOutlined, MailOutlined } from '@ant-design/icons-vue'
 import { login } from '../api/auth'
 import { useUserStore } from '../stores/user'
-import SliderCaptcha from '../components/SliderCaptcha.vue'
+import SliderCaptchaModal from '../components/SliderCaptchaModal.vue'
 
 const router = useRouter()
 const userStore = useUserStore()
+
 const account = ref('')
 const password = ref('')
-const captchaTicket = ref('')
+const email = ref('')
+const code = ref('')
+const loginType = ref<'password' | 'email_code'>('password')
 const loading = ref(false)
+const captchaVisible = ref(false)
 
-function onCaptchaSuccess(ticket: string) {
-  captchaTicket.value = ticket
+function toggleLoginType(type: 'password' | 'email_code') {
+  loginType.value = type
+  account.value = ''
+  password.value = ''
+  email.value = ''
+  code.value = ''
+}
+
+function openCaptchaModal() {
+  if (!email.value) {
+    message.warning('请先填写邮箱')
+    return
+  }
+  captchaVisible.value = true
+}
+
+function onCaptchaSuccess() {
+  // 验证码已发送，自动聚焦或提示已由组件处理
 }
 
 async function handleLogin() {
-  if (!account.value || !password.value) {
-    message.warning('请填写完整信息')
-    return
+  if (loginType.value === 'password') {
+    if (!account.value || !password.value) {
+      message.warning('请填写用户名/邮箱和密码')
+      return
+    }
+  } else {
+    if (!email.value || !code.value) {
+      message.warning('请填写邮箱和验证码')
+      return
+    }
   }
-  if (!captchaTicket.value) {
-    message.warning('请先完成滑块验证')
-    return
-  }
+
   loading.value = true
   try {
-    const res = await login({ account: account.value, password: password.value })
+    const payload = loginType.value === 'password'
+      ? { account: account.value, password: password.value, type: 'password' }
+      : { account: email.value, code: code.value, type: 'email_code' }
+    const res = await login(payload)
     if (res.data.code === 200) {
       userStore.setToken(res.data.data.token)
       userStore.setUserInfo(res.data.data.user)
@@ -47,85 +74,85 @@ async function handleLogin() {
 </script>
 
 <template>
-  <div class="auth-container">
-    <div class="auth-card">
-      <div class="auth-title">
-        <h1>Code Run Platform</h1>
-        <p>欢迎回来</p>
+  <div class="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-bg to-[#f2ece6]">
+    <div class="w-full max-w-[420px] rounded-2xl bg-white p-10 shadow-xl shadow-primary/10">
+      <div class="mb-6 text-center">
+        <h1 class="mb-2 text-2xl font-bold text-primary">Code Run Platform</h1>
+        <p class="m-0 text-sm text-gray-500">欢迎回来</p>
       </div>
 
-      <a-input v-model:value="account" size="large" placeholder="用户名或邮箱" class="mb-4">
-        <template #prefix><UserOutlined /></template>
-      </a-input>
+      <div class="mb-6 flex border-b border-gray-200">
+        <div
+          class="relative flex-1 cursor-pointer py-3 text-center text-sm text-gray-500 transition-colors"
+          :class="{ 'text-primary font-semibold': loginType === 'password' }"
+          @click="toggleLoginType('password')"
+        >
+          密码登录
+          <span
+            v-if="loginType === 'password'"
+            class="absolute left-1/2 -bottom-px h-0.5 w-12 -translate-x-1/2 bg-primary"
+          />
+        </div>
+        <div
+          class="relative flex-1 cursor-pointer py-3 text-center text-sm text-gray-500 transition-colors"
+          :class="{ 'text-primary font-semibold': loginType === 'email_code' }"
+          @click="toggleLoginType('email_code')"
+        >
+          邮箱验证码
+          <span
+            v-if="loginType === 'email_code'"
+            class="absolute left-1/2 -bottom-px h-0.5 w-12 -translate-x-1/2 bg-primary"
+          />
+        </div>
+      </div>
 
-      <a-input-password v-model:value="password" size="large" placeholder="密码" class="mb-4">
-        <template #prefix><LockOutlined /></template>
-      </a-input-password>
+      <div v-if="loginType === 'password'">
+        <a-input v-model:value="account" size="large" placeholder="用户名或邮箱" class="mb-4">
+          <template #prefix><UserOutlined /></template>
+        </a-input>
 
-      <SliderCaptcha class="mb-6" @success="onCaptchaSuccess" />
+        <a-input-password v-model:value="password" size="large" placeholder="密码" class="mb-4">
+          <template #prefix><LockOutlined /></template>
+        </a-input-password>
+      </div>
 
-      <a-button type="primary" size="large" block :loading="loading" class="auth-btn" @click="handleLogin">
+      <div v-else>
+        <a-input v-model:value="email" size="large" placeholder="邮箱" class="mb-4">
+          <template #prefix><MailOutlined /></template>
+        </a-input>
+
+        <div class="flex gap-2 mb-4">
+          <a-input v-model:value="code" size="large" placeholder="邮箱验证码" class="flex-1">
+            <template #prefix><SafetyOutlined /></template>
+          </a-input>
+          <a-button size="large" @click="openCaptchaModal" class="whitespace-nowrap">
+            获取验证码
+          </a-button>
+        </div>
+      </div>
+
+      <a-button
+        type="primary"
+        size="large"
+        block
+        :loading="loading"
+        class="bg-primary hover:!bg-primary-dark border-primary hover:!border-primary-dark"
+        @click="handleLogin"
+      >
         登录
       </a-button>
 
       <div class="mt-4 text-center text-sm text-gray-500">
-        还没有账号？<router-link to="/register" class="auth-link">立即注册</router-link>
+        还没有账号？<router-link to="/register" class="text-primary hover:text-primary-dark">立即注册</router-link>
       </div>
     </div>
+
+    <SliderCaptchaModal v-model:open="captchaVisible" :email="email" @success="onCaptchaSuccess" />
   </div>
 </template>
 
 <style scoped>
-.auth-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #faf7f5 0%, #f2ece6 100%);
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 420px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(142, 67, 32, 0.12);
-  padding: 40px 32px;
-}
-
-.auth-title {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.auth-title h1 {
-  color: #8e4320;
-  font-size: 24px;
-  font-weight: 700;
-  margin: 0 0 8px 0;
-}
-
-.auth-title p {
-  color: #999;
-  font-size: 14px;
-  margin: 0;
-}
-
-.auth-btn {
-  background-color: #8e4320;
-  border-color: #8e4320;
-}
-
-.auth-btn:hover {
-  background-color: #7a3819 !important;
-  border-color: #7a3819 !important;
-}
-
-.auth-link {
-  color: #8e4320;
-}
-
-.auth-link:hover {
-  color: #7a3819;
+:host {
+  display: block;
 }
 </style>
