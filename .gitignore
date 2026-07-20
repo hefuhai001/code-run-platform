@@ -48,3 +48,4 @@ logs/
 .agents/
 skills-lock.json
 .idea/
+*.tar
