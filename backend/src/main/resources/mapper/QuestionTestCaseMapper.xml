@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hfh.api.modules.question.mapper.QuestionTestCaseMapper">
+
+    <select id="selectByQuestionId" resultType="com.hfh.api.modules.question.entity.QuestionTestCase">
+        SELECT *
+        FROM question_test_case
+        WHERE question_id = #{questionId}
+        <if test="isSample != null">
+            AND is_sample = #{isSample}
+        </if>
+        ORDER BY sort_order ASC, id ASC
+    </select>
+
+</mapper>

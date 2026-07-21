@@ -3,11 +3,17 @@ import { useUserStore } from '../stores/user'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
 import Home from '../views/Home.vue'
+import Questions from '../views/Questions.vue'
+import QuestionDetail from '../views/QuestionDetail.vue'
+import Submissions from '../views/Submissions.vue'
 
 const routes = [
   { path: '/login', name: 'Login', component: Login, meta: { public: true } },
   { path: '/register', name: 'Register', component: Register, meta: { public: true } },
   { path: '/', name: 'Home', component: Home },
+  { path: '/questions', name: 'Questions', component: Questions },
+  { path: '/question/:id', name: 'QuestionDetail', component: QuestionDetail },
+  { path: '/submissions', name: 'Submissions', component: Submissions },
 ]
 
 const router = createRouter({

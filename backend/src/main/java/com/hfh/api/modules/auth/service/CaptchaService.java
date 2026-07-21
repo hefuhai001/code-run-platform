@@ -1,6 +1,6 @@
 package com.hfh.api.modules.auth.service;
 
-import com.hfh.api.common.Result;
+import cn.dev33.satoken.util.SaResult;
 import com.hfh.api.modules.auth.dto.EmailCodeDTO;
 import com.hfh.api.modules.auth.dto.SliderCaptchaVO;
 import com.hfh.api.modules.auth.dto.SliderVerifyDTO;
@@ -57,7 +57,7 @@ public class CaptchaService {
     /**
      * 生成滑块验证码
      */
-    public Result<SliderCaptchaVO> generateSliderCaptcha() {
+    public SaResult generateSliderCaptcha() {
         int targetX = 55 + random.nextInt(160);
         int targetY = 40 + random.nextInt(60);
 
@@ -73,45 +73,45 @@ public class CaptchaService {
         vo.setBackgroundImage("data:image/png;base64," + imageToBase64(backgroundImage));
         vo.setSliderImage("data:image/png;base64," + imageToBase64(sliderImage));
         vo.setSliderY(targetY);
-        return Result.ok(vo);
+        return SaResult.data(vo);
     }
 
     /**
      * 校验滑块位置
      */
-    public Result<String> verifySlider(SliderVerifyDTO dto) {
+    public SaResult verifySlider(SliderVerifyDTO dto) {
         String redisKey = "captcha:slider:" + dto.getToken();
         String targetXStr = redisTemplate.opsForValue().get(redisKey);
         if (targetXStr == null) {
-            return Result.fail(400, "验证已过期，请重新获取");
+            return SaResult.error().setCode(400).setMsg("验证已过期，请重新获取");
         }
 
         int targetX = Integer.parseInt(targetXStr);
         redisTemplate.delete(redisKey);
 
         if (Math.abs(dto.getPosition() - targetX) > TOLERANCE) {
-            return Result.fail(400, "滑块验证失败，请重试");
+            return SaResult.error().setCode(400).setMsg("滑块验证失败，请重试");
         }
 
         String verifiedToken = UUID.randomUUID().toString().replace("-", "");
         redisTemplate.opsForValue().set("captcha:verified:" + verifiedToken, "1", CAPTCHA_TTL);
-        return Result.ok(verifiedToken);
+        return SaResult.data(verifiedToken);
     }
 
     /**
      * 发送邮箱验证码
      */
-    public Result<Void> sendEmailCode(EmailCodeDTO dto) {
+    public SaResult sendEmailCode(EmailCodeDTO dto) {
         String verifiedKey = "captcha:verified:" + dto.getCaptchaToken();
         String verified = redisTemplate.opsForValue().get(verifiedKey);
         if (verified == null) {
-            return Result.fail(400, "滑块验证已过期，请重新验证");
+            return SaResult.error().setCode(400).setMsg("滑块验证已过期，请重新验证");
         }
         redisTemplate.delete(verifiedKey);
 
         String limitKey = "captcha:email:limit:" + dto.getEmail();
         if (Boolean.TRUE.equals(redisTemplate.hasKey(limitKey))) {
-            return Result.fail(429, "发送过于频繁，请稍后再试");
+            return SaResult.error().setCode(429).setMsg("发送过于频繁，请稍后再试");
         }
 
         String code = String.format("%06d", random.nextInt(1000000));
@@ -124,10 +124,10 @@ public class CaptchaService {
             log.error("发送邮箱验证码失败: email={}, error={}", dto.getEmail(), e.getMessage());
             redisTemplate.delete("captcha:email:" + dto.getEmail());
             redisTemplate.delete(limitKey);
-            return Result.fail(500, "验证码发送失败，请稍后重试");
+            return SaResult.error().setCode(500).setMsg("验证码发送失败，请稍后重试");
         }
 
-        return Result.ok();
+        return SaResult.ok();
     }
 
     /**

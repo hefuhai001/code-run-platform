@@ -2,10 +2,14 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
-import { PlayCircleOutlined, ReloadOutlined, LogoutOutlined } from '@ant-design/icons-vue'
+import {
+  PlayCircleOutlined,
+  ReloadOutlined,
+} from '@ant-design/icons-vue'
+import AppLayout from '../components/AppLayout.vue'
 import CodeEditor from '../components/CodeEditor.vue'
 import { createTask, getTaskResult } from '../api/worker.ts'
-import { getUserInfo, logoutApi } from '../api/auth'
+import { getUserInfo } from '../api/auth'
 import { useUserStore } from '../stores/user'
 import { languages } from '../config/languages'
 
@@ -24,15 +28,6 @@ onMounted(() => {
     })
   }
 })
-
-async function handleLogout() {
-  try {
-    await logoutApi()
-  } finally {
-    userStore.clearUser()
-    router.push('/login')
-  }
-}
 
 const currentLanguage = ref('python')
 const code = ref(languages.find((l) => l.value === currentLanguage.value)?.defaultCode || '')
@@ -169,86 +164,95 @@ function reset() {
   output.isError = false
   output.status = ''
 }
+
+const PlayCircleOutlinedIcon = PlayCircleOutlined
+const ReloadOutlinedIcon = ReloadOutlined
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
-    <header class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
-      <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-bold text-lg">
-            C
+  <AppLayout>
+    <div class="mx-auto max-w-7xl p-6">
+      <div class="grid h-[calc(100vh-7rem)] grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- 左侧编辑器 -->
+        <div
+          class="group flex min-h-0 flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5 shadow-2xl shadow-black/20 backdrop-blur-sm transition-all hover:border-cyan-500/20"
+        >
+          <div class="mb-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"></div>
+              <span class="text-sm font-semibold tracking-wide text-slate-300">源代码</span>
+            </div>
+            <a-tag color="cyan" class="border-0 bg-cyan-500/10 text-cyan-300">
+              {{ languageLabel }}
+            </a-tag>
           </div>
-          <h1 class="text-xl font-bold m-0">Code Run Platform</h1>
-        </div>
-        <div class="flex items-center gap-3">
-          <span v-if="userStore.userInfo" class="text-sm text-gray-600 dark:text-gray-300">
-            {{ userStore.userInfo.nickname || userStore.userInfo.username }}
-          </span>
-          <a-button v-if="userStore.isLoggedIn" @click="handleLogout">
-            <template #icon>
-              <LogoutOutlined />
-            </template>
-            退出
-          </a-button>
-          <a-select
-            :value="currentLanguage"
-            :options="languages"
-            style="width: 140px"
-            @change="handleLanguageChange"
-          />
-          <a-button type="primary" :loading="loading" @click="runCode">
-            <template #icon>
-              <PlayCircleOutlined />
-            </template>
-            运行
-          </a-button>
-          <a-button @click="reset">
-            <template #icon>
-              <ReloadOutlined />
-            </template>
-            重置
-          </a-button>
-        </div>
-      </div>
-    </header>
 
-    <main class="max-w-7xl mx-auto p-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[calc(100vh-140px)]">
-        <div class="flex flex-col gap-3 bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700">
-          <div class="flex items-center justify-between">
-            <div class="font-medium">源代码</div>
-            <a-tag color="blue">{{ languageLabel }}</a-tag>
-          </div>
-          <div class="flex-1 min-h-0">
+          <div class="flex-1 min-h-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-950"
+          >
             <CodeEditor v-model="code" :language="currentLanguage" />
           </div>
+
+          <div class="mt-4 flex items-center gap-3">
+            <a-select
+              :value="currentLanguage"
+              :options="languages"
+              style="width: 140px"
+              @change="handleLanguageChange"
+            />
+            <a-button type="primary" :loading="loading" class="shadow-lg shadow-cyan-500/20" @click="runCode"
+              >
+              <PlayCircleOutlinedIcon />
+              运行
+            </a-button>
+            <a-button class="border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white" @click="reset"
+              >
+              <ReloadOutlinedIcon />
+              重置
+            </a-button>
+          </div>
         </div>
 
-        <div class="flex flex-col gap-6">
-          <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700">
-            <div class="font-medium mb-2">运行参数</div>
+        <!-- 右侧参数与结果 -->
+        <div class="flex min-h-0 flex-col gap-6">
+          <div
+            class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5 shadow-xl shadow-black/20 backdrop-blur-sm"
+          >
+            <div class="mb-3 flex items-center gap-2">
+              <div class="h-2 w-2 rounded-full bg-amber-400"></div>
+              <span class="text-sm font-semibold text-slate-300">运行参数</span>
+            </div>
             <a-textarea
               v-model:value="argsInput"
               :rows="3"
               placeholder="每行输入一个参数，如：&#10;hello&#10;world"
+              class="border-slate-700 bg-slate-950 text-slate-200 placeholder:text-slate-600"
             />
           </div>
 
-          <div class="flex-1 bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-200 dark:border-gray-700 flex flex-col min-h-0">
-            <div class="flex items-center justify-between mb-2">
-              <div class="font-medium">运行结果</div>
-              <a-tag v-if="output.status" :color="output.isError ? 'red' : output.status === '执行完成' ? 'green' : 'blue'">
+          <div
+            class="flex flex-1 flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5 shadow-xl shadow-black/20 backdrop-blur-sm"
+          >
+            <div class="mb-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full bg-emerald-400"></div>
+                <span class="text-sm font-semibold text-slate-300">运行结果</span>
+              </div>
+              <a-tag
+                v-if="output.status"
+                :color="output.isError ? 'red' : output.status === '执行完成' ? 'green' : 'blue'"
+                class="border-0"
+              >
                 {{ output.status }}
               </a-tag>
             </div>
+
             <pre
-              class="flex-1 m-0 p-4 rounded-lg bg-gray-900 text-gray-100 font-mono text-sm overflow-auto whitespace-pre-wrap break-words"
+              class="flex-1 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-5 font-mono text-sm leading-relaxed text-slate-300 whitespace-pre-wrap break-words"
               :class="{ 'text-red-400': output.isError }"
             >{{ output.text || '点击“运行”查看结果' }}</pre>
           </div>
         </div>
       </div>
-    </main>
-  </div>
+    </div>
+  </AppLayout>
 </template>

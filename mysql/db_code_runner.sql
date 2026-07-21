@@ -28,3 +28,75 @@ CREATE TABLE IF NOT EXISTS `code_task`
     `created_at`  DATETIME     DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `updated_at`  DATETIME     DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='代码执行任务表';
+
+-- 题目表
+CREATE TABLE IF NOT EXISTS `question`
+(
+    `id`                   BIGINT PRIMARY KEY COMMENT '雪花ID',
+    `title`                VARCHAR(128) NOT NULL COMMENT '题目标题',
+    `difficulty`           TINYINT      NOT NULL DEFAULT 1 COMMENT '难度：1简单 2中等 3困难',
+    `content`              TEXT         NOT NULL COMMENT '题目描述（Markdown）',
+    `function_signature`   VARCHAR(255) NULL COMMENT '函数签名示例',
+    `supported_languages`  JSON         NULL COMMENT '支持的编程语言列表',
+    `time_limit`           INT          NOT NULL DEFAULT 1000 COMMENT '单用例时间限制 ms',
+    `memory_limit`         INT          NOT NULL DEFAULT 256 COMMENT '内存限制 MB',
+    `status`               TINYINT      NOT NULL DEFAULT 1 COMMENT '状态：1上线 0下线',
+    `created_at`             DATETIME     DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at`             DATETIME     DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='题目表';
+
+-- 测试用例表
+CREATE TABLE IF NOT EXISTS `question_test_case`
+(
+    `id`               BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `question_id`      BIGINT NOT NULL COMMENT '题目ID',
+    `input`            TEXT   NULL COMMENT '输入数据',
+    `expected_output`  TEXT   NULL COMMENT '期望输出',
+    `is_sample`        TINYINT NOT NULL DEFAULT 0 COMMENT '是否为示例用例：1是 0否',
+    `sort_order`       INT    NOT NULL DEFAULT 0 COMMENT '排序',
+    INDEX `idx_question_id` (`question_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='题目测试用例表';
+
+-- 提交记录表
+CREATE TABLE IF NOT EXISTS `question_submission`
+(
+    `id`             BIGINT PRIMARY KEY COMMENT '雪花ID',
+    `user_id`        BIGINT       NOT NULL COMMENT '提交用户ID',
+    `question_id`    BIGINT       NOT NULL COMMENT '题目ID',
+    `language`       VARCHAR(32)  NOT NULL COMMENT '提交语言',
+    `code`           TEXT         NOT NULL COMMENT '提交代码',
+    `status`         VARCHAR(32)  NOT NULL DEFAULT 'PENDING' COMMENT '状态：PENDING/JUDGING/ACCEPTED/WRONG_ANSWER/RUNTIME_ERROR/TIME_LIMIT_EXCEEDED/MEMORY_LIMIT_EXCEEDED/COMPILE_ERROR/SYSTEM_ERROR',
+    `passed_count`   INT          NOT NULL DEFAULT 0 COMMENT '通过用例数',
+    `total_count`    INT          NOT NULL DEFAULT 0 COMMENT '总用例数',
+    `result`         JSON         NULL COMMENT '判题结果JSON',
+    `created_at`     DATETIME     DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at`     DATETIME     DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    INDEX `idx_user_question` (`user_id`, `question_id`),
+    INDEX `idx_question_id` (`question_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='题目提交记录表';
+
+-- 示例题目：A + B 问题
+INSERT INTO `question` (`id`, `title`, `difficulty`, `content`, `function_signature`, `supported_languages`, `time_limit`, `memory_limit`, `status`)
+VALUES (1, 'A + B 问题', 1,
+        '## 题目描述\n\n输入两个整数 A 和 B，输出它们的和。\n\n## 输入格式\n\n一行两个整数 A 和 B。\n\n## 输出格式\n\n一个整数，表示 A + B。\n\n## 数据范围\n\n-10^9 ≤ A, B ≤ 10^9',
+        'int main() { ... }',
+        '["c", "cpp", "java", "python", "javascript", "go", "rust"]',
+        1000, 256, 1);
+
+INSERT INTO `question_test_case` (`question_id`, `input`, `expected_output`, `is_sample`, `sort_order`)
+VALUES (1, '1 2\n', '3\n', 1, 1),
+       (1, '5 7\n', '12\n', 0, 2),
+       (1, '-1 1\n', '0\n', 0, 3);
+
+-- 示例题目：两数之和（输出下标）
+INSERT INTO `question` (`id`, `title`, `difficulty`, `content`, `function_signature`, `supported_languages`, `time_limit`, `memory_limit`, `status`)
+VALUES (2, '两数之和', 1,
+        '## 题目描述\n\n给定一个整数数组 nums 和一个整数目标值 target，请你在该数组中找出和为目标值 target 的两个整数，并输出它们的下标（从 0 开始）。\n\n## 输入格式\n\n第一行：n target\n第二行：n 个整数\n\n## 输出格式\n\n两个整数，表示下标。\n\n## 数据范围\n\n2 ≤ nums.length ≤ 10^4，-10^9 ≤ nums[i] ≤ 10^9',
+        'twoSum(int[] nums, int target)',
+        '["c", "cpp", "java", "python", "javascript", "go", "rust"]',
+        1000, 256, 1);
+
+INSERT INTO `question_test_case` (`question_id`, `input`, `expected_output`, `is_sample`, `sort_order`)
+VALUES (2, '4 9\n2 7 11 15\n', '0 1\n', 1, 1),
+       (2, '3 6\n3 2 4\n', '1 2\n', 0, 2),
+       (2, '2 6\n3 3\n', '0 1\n', 0, 3);

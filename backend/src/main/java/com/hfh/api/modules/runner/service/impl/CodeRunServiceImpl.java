@@ -34,23 +34,17 @@ public class CodeRunServiceImpl implements CodeRunService {
     private WorkerRegistryService workerRegistryService;
 
     @Override
-    public Map<String, Object> createAndExecuteTask(CreateTaskRequest req) {
+    public SaResult createAndExecuteTask(CreateTaskRequest req) {
         String source = req.getCode();
         String language = req.getLanguage() != null ? req.getLanguage() : "c";
 
         LanguageConfig config = LanguageConfig.fromLanguage(language);
         if (config == null) {
-            return SaResult.data(Map.of(
-                    "success", false,
-                    "message", "不支持的语言: " + language
-            ));
+            return SaResult.error("不支持的语言: " + language);
         }
 
         if (!workerRegistryService.hasOnlineWorker()) {
-            return SaResult.data(Map.of(
-                    "success", false,
-                    "message", "当前没有 Worker 在线，请稍后重试"
-            ));
+            return SaResult.error("当前没有 Worker 在线，请稍后重试");
         }
 
         String baseName = UUID.randomUUID().toString();
@@ -75,24 +69,21 @@ public class CodeRunServiceImpl implements CodeRunService {
 
         taskProducer.sendTask(message);
 
-        return SaResult.data(Map.of(
-                "success", true,
-                "exeName", baseName,
-                "language", language,
-                "message", "任务创建成功，已分发到Worker执行"
-        ));
+        Map<String, Object> data = new HashMap<>();
+        data.put("success", true);
+        data.put("exeName", baseName);
+        data.put("language", language);
+        data.put("message", "任务创建成功，已分发到Worker执行");
+        return SaResult.data(data);
     }
 
     @Override
-    public Map<String, Object> getTaskResult(String exeName) {
+    public SaResult getTaskResult(String exeName) {
         TaskEntity task = taskService.getOne(new QueryWrapper<TaskEntity>()
                 .eq("exe_name", exeName));
 
         if (task == null) {
-            return SaResult.data(Map.of(
-                    "success", false,
-                    "message", "任务不存在"
-            ));
+            return SaResult.error("任务不存在");
         }
 
         Map<String, Object> data = new HashMap<>();

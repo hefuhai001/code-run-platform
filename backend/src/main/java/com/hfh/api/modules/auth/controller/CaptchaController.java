@@ -1,6 +1,6 @@
 package com.hfh.api.modules.auth.controller;
 
-import com.hfh.api.common.Result;
+import cn.dev33.satoken.util.SaResult;
 import com.hfh.api.modules.auth.dto.EmailCodeDTO;
 import com.hfh.api.modules.auth.dto.SliderCaptchaVO;
 import com.hfh.api.modules.auth.dto.SliderVerifyDTO;
@@ -28,7 +28,7 @@ public class CaptchaController {
      */
     @GetMapping("/slider")
     @Operation(summary = "获取滑块验证码", description = "生成滑块拼图验证码图片")
-    public Result<SliderCaptchaVO> getSliderCaptcha() {
+    public SaResult getSliderCaptcha() {
         return captchaService.generateSliderCaptcha();
     }
 
@@ -37,7 +37,7 @@ public class CaptchaController {
      */
     @PostMapping("/slider/verify")
     @Operation(summary = "校验滑块位置", description = "校验用户拖动滑块的位置是否正确")
-    public Result<String> verifySlider(@Valid @RequestBody SliderVerifyDTO dto) {
+    public SaResult verifySlider(@Valid @RequestBody SliderVerifyDTO dto) {
         return captchaService.verifySlider(dto);
     }
 
@@ -46,7 +46,7 @@ public class CaptchaController {
      */
     @PostMapping("/email/send")
     @Operation(summary = "发送邮箱验证码", description = "通过滑块验证后发送邮箱验证码，5分钟有效")
-    public Result<Void> sendEmailCode(@Valid @RequestBody EmailCodeDTO dto) {
+    public SaResult sendEmailCode(@Valid @RequestBody EmailCodeDTO dto) {
         return captchaService.sendEmailCode(dto);
     }
 }

@@ -1,7 +1,7 @@
 package com.hfh.api.modules.auth.controller;
 
 import cn.dev33.satoken.stp.StpUtil;
-import com.hfh.api.common.Result;
+import cn.dev33.satoken.util.SaResult;
 import com.hfh.api.modules.auth.dto.LoginDTO;
 import com.hfh.api.modules.auth.dto.RegisterDTO;
 import com.hfh.api.modules.auth.entity.User;
@@ -28,15 +28,15 @@ public class AuthController {
     private final PasswordEncoder passwordEncoder;
 
     @PostMapping("/register")
-    public Result<Map<String, Object>> register(@RequestBody @Valid RegisterDTO dto) {
+    public SaResult register(@RequestBody @Valid RegisterDTO dto) {
         if (!captchaService.verifyEmailCode(dto.getEmail(), dto.getCode())) {
-            return Result.error("验证码错误或已过期");
+            return SaResult.error("验证码错误或已过期");
         }
         if (userService.findByUsername(dto.getUsername()) != null) {
-            return Result.error("用户名已存在");
+            return SaResult.error("用户名已存在");
         }
         if (userService.findByEmail(dto.getEmail()) != null) {
-            return Result.error("邮箱已被注册");
+            return SaResult.error("邮箱已被注册");
         }
 
         User user = new User();
@@ -52,35 +52,35 @@ public class AuthController {
         Map<String, Object> data = new HashMap<>();
         data.put("token", StpUtil.getTokenValue());
         data.put("user", user);
-        return Result.ok(data);
+        return SaResult.data(data);
     }
 
     @PostMapping("/login")
-    public Result<Map<String, Object>> login(@RequestBody @Valid LoginDTO dto) {
+    public SaResult login(@RequestBody @Valid LoginDTO dto) {
         User user = userService.findByUsername(dto.getAccount());
         if (user == null) {
             user = userService.findByEmail(dto.getAccount());
         }
         if (user == null) {
-            return Result.error("用户名/邮箱不存在");
+            return SaResult.error("用户名/邮箱不存在");
         }
         if (user.getStatus() == 0) {
-            return Result.error("账号已被禁用");
+            return SaResult.error("账号已被禁用");
         }
 
         if ("email_code".equals(dto.getType())) {
             if (dto.getCode() == null || dto.getCode().isBlank()) {
-                return Result.error("请输入邮箱验证码");
+                return SaResult.error("请输入邮箱验证码");
             }
             if (!captchaService.verifyEmailCode(user.getEmail(), dto.getCode())) {
-                return Result.error("验证码错误或已过期");
+                return SaResult.error("验证码错误或已过期");
             }
         } else {
             if (dto.getPassword() == null || dto.getPassword().isBlank()) {
-                return Result.error("请输入密码");
+                return SaResult.error("请输入密码");
             }
             if (!passwordEncoder.matches(dto.getPassword(), user.getPassword())) {
-                return Result.error("用户名/邮箱或密码错误");
+                return SaResult.error("用户名/邮箱或密码错误");
             }
         }
 
@@ -88,18 +88,18 @@ public class AuthController {
         Map<String, Object> data = new HashMap<>();
         data.put("token", StpUtil.getTokenValue());
         data.put("user", user);
-        return Result.ok(data);
+        return SaResult.data(data);
     }
 
     @GetMapping("/info")
-    public Result<User> info() {
+    public SaResult info() {
         Long userId = StpUtil.getLoginIdAsLong();
-        return Result.ok(userService.getById(userId));
+        return SaResult.data(userService.getById(userId));
     }
 
     @PostMapping("/logout")
-    public Result<Void> logout() {
+    public SaResult logout() {
         StpUtil.logout();
-        return Result.ok();
+        return SaResult.ok();
     }
 }
