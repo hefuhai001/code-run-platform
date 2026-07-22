@@ -133,11 +133,11 @@ function handleCancel() {
   >
     <div class="flex flex-col gap-3 py-2">
       <div
-        class="relative mx-auto w-[280px] h-[155px] rounded-lg overflow-hidden bg-gray-100"
+        class="relative mx-auto w-[280px] h-[155px] rounded-xl overflow-hidden bg-[#F5F5F7]"
       >
         <img :src="backgroundImage" alt="background" class="w-full h-full object-cover block" />
         <div
-          class="absolute top-0 left-0 w-[50px] h-[50px] rounded-lg cursor-pointer shadow-lg overflow-hidden"
+          class="absolute top-0 left-0 w-[50px] h-[50px] rounded-xl cursor-pointer shadow-md overflow-hidden border border-white/50"
           :style="{ left: sliderLeft + 'px', top: sliderY + 'px' }"
           @mousedown="startDrag"
           @touchstart.prevent="startDrag"
@@ -146,13 +146,13 @@ function handleCancel() {
         </div>
       </div>
 
-      <div class="relative mx-auto w-[280px] h-10 bg-gray-100 rounded-full overflow-hidden select-none touch-none">
-        <div class="absolute inset-0 flex items-center justify-center text-sm text-gray-500 pointer-events-none">
+      <div class="relative mx-auto w-[280px] h-10 bg-[#F5F5F7] rounded-full overflow-hidden select-none touch-none">
+        <div class="absolute inset-0 flex items-center justify-center text-[13px] text-[#8E8E93] pointer-events-none">
           {{ verified ? '验证通过' : '拖动滑块完成拼图' }}
         </div>
         <div
-          class="absolute top-0 left-0 w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white cursor-pointer transition-all duration-200"
-          :class="{ 'bg-green-500': verified, 'transition-none': dragging }"
+          class="absolute top-0 left-0 w-10 h-10 rounded-full bg-[#007AFF] flex items-center justify-center text-white cursor-pointer transition-all duration-200"
+          :class="{ 'bg-[#34C759]': verified, 'transition-none': dragging }"
           :style="{ left: sliderLeft + 'px' }"
           @mousedown="startDrag"
           @touchstart.prevent="startDrag"
@@ -163,7 +163,7 @@ function handleCancel() {
       </div>
 
       <div
-        class="text-center text-sm text-primary cursor-pointer hover:text-primary-dark"
+        class="text-center text-[13px] text-[#007AFF] cursor-pointer hover:text-[#0056D3]"
         @click="loadCaptcha"
       >
         刷新验证码

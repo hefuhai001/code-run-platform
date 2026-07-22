@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const theme = {
   token: {
-    colorPrimary: '#06b6d4',
-    colorLink: '#06b6d4',
-    colorLinkHover: '#22d3ee',
-    colorSuccess: '#10b981',
-    colorWarning: '#f59e0b',
-    colorError: '#ef4444',
+    colorPrimary: '#007AFF',
+    colorLink: '#007AFF',
+    colorLinkHover: '#0056D3',
+    colorSuccess: '#34C759',
+    colorWarning: '#FF9500',
+    colorError: '#FF3B30',
     borderRadius: 8,
   },
   components: {
@@ -14,12 +14,12 @@ const theme = {
       primaryColor: '#fff',
     },
     Input: {
-      activeBorderColor: '#06b6d4',
-      hoverBorderColor: '#22d3ee',
+      activeBorderColor: '#007AFF',
+      hoverBorderColor: '#007AFF',
     },
     Select: {
-      activeBorderColor: '#06b6d4',
-      hoverBorderColor: '#22d3ee',
+      activeBorderColor: '#007AFF',
+      hoverBorderColor: '#007AFF',
     },
   },
 }

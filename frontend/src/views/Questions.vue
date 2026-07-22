@@ -24,10 +24,10 @@ const difficultyOptions = [
   { label: '困难', value: 3 },
 ]
 
-const difficultyMap: Record<number, { label: string; color: string; border: string; bg: string }> = {
-  1: { label: '简单', color: 'emerald', border: 'border-emerald-500/20', bg: 'bg-emerald-500/10' },
-  2: { label: '中等', color: 'amber', border: 'border-amber-500/20', bg: 'bg-amber-500/10' },
-  3: { label: '困难', color: 'rose', border: 'border-rose-500/20', bg: 'bg-rose-500/10' },
+const difficultyMap: Record<number, { label: string; color: string; bg: string; text: string }> = {
+  1: { label: '简单', color: 'green', bg: 'bg-[#34C759]/10', text: 'text-[#34C759]' },
+  2: { label: '中等', color: 'orange', bg: 'bg-[#FF9500]/10', text: 'text-[#FF9500]' },
+  3: { label: '困难', color: 'red', bg: 'bg-[#FF3B30]/10', text: 'text-[#FF3B30]' },
 }
 
 async function fetchQuestions() {
@@ -81,19 +81,19 @@ const FilterOutlinedIcon = FilterOutlined
     <div class="mx-auto max-w-7xl p-6">
       <!-- 页面标题 -->
       <div class="mb-8">
-        <h1 class="text-3xl font-bold text-white">
+        <h1 class="text-3xl font-bold tracking-tight text-[#1D1D1F]">
           题库
-          <span class="ml-2 text-sm font-normal text-slate-400">在线算法练习</span>
+          <span class="ml-2 text-sm font-normal text-[#6E6E73]">在线算法练习</span>
         </h1>
       </div>
 
       <!-- 搜索过滤 -->
       <div
-        class="mb-8 flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 shadow-xl shadow-black/20 backdrop-blur-sm sm:flex-row sm:items-center"
+        class="mb-8 flex flex-col gap-4 rounded-2xl border border-black/[0.06] bg-white p-4 shadow-sm shadow-black/[0.02] sm:flex-row sm:items-center"
       >
-        <div class="flex items-center gap-2 text-slate-400">
+        <div class="flex items-center gap-2 text-[#6E6E73]">
           <FilterOutlinedIcon />
-          <span class="text-sm font-medium">筛选</span>
+          <span class="text-[13px] font-medium">筛选</span>
         </div>
         <a-input-search
           v-model:value="query.keyword"
@@ -102,7 +102,7 @@ const FilterOutlinedIcon = FilterOutlined
           @search="onSearch"
         >
           <template #prefix>
-            <SearchOutlinedIcon class="text-slate-500" />
+            <SearchOutlinedIcon class="text-[#8E8E93]" />
           </template>
         </a-input-search>
         <a-select
@@ -119,20 +119,17 @@ const FilterOutlinedIcon = FilterOutlined
         <div
           v-for="q in questions"
           :key="q.id"
-          class="group relative cursor-pointer rounded-2xl border border-slate-800 bg-slate-900/50 p-6 shadow-xl shadow-black/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/30 hover:bg-slate-800/50 hover:shadow-cyan-500/10"
+          class="group relative cursor-pointer rounded-2xl border border-black/[0.06] bg-white p-6 shadow-sm shadow-black/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#007AFF]/30 hover:shadow-md"
           @click="goDetail(q.id)"
         >
-          <div class="absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r from-cyan-500/0 via-cyan-500/40 to-cyan-500/0 opacity-0 transition-opacity group-hover:opacity-100"></div>
-
           <div class="mb-4 flex items-start justify-between">
-            <h3 class="text-lg font-bold text-white transition-colors group-hover:text-cyan-300">
+            <h3 class="text-base font-semibold text-[#1D1D1F] transition-colors group-hover:text-[#007AFF]">
               {{ q.title }}
             </h3>
             <TagComponent
               :class="[
-                difficultyMap[q.difficulty]?.border,
                 difficultyMap[q.difficulty]?.bg,
-                difficultyMap[q.difficulty]?.color,
+                difficultyMap[q.difficulty]?.text,
               ]"
               class="border-0"
             >
@@ -140,22 +137,22 @@ const FilterOutlinedIcon = FilterOutlined
             </TagComponent>
           </div>
 
-          <div class="mb-4 line-clamp-2 text-sm leading-relaxed text-slate-400">
+          <div class="mb-4 line-clamp-2 text-[13px] leading-relaxed text-[#6E6E73]">
             {{ q.content.replace(/[#*_`]/g, '').slice(0, 100) }}...
           </div>
 
           <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3 text-xs text-slate-500">
+            <div class="flex items-center gap-3 text-xs text-[#8E8E93]">
               <span class="flex items-center gap-1">
-                <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-[#007AFF]"></span>
                 {{ q.supportedLanguages?.length || 0 }} 种语言
               </span>
               <span class="flex items-center gap-1">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-[#34C759]"></span>
                 {{ q.timeLimit }}ms
               </span>
             </div>
-            <span class="text-sm font-medium text-cyan-400 opacity-0 transition-opacity group-hover:opacity-100">
+            <span class="text-[13px] font-medium text-[#007AFF] opacity-0 transition-opacity group-hover:opacity-100">
               开始做题 →
             </span>
           </div>

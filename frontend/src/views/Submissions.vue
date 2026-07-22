@@ -12,7 +12,7 @@ const questions = ref<Record<number, Question>>({})
 const loading = ref(false)
 
 const statusMap: Record<string, { label: string; color: string }> = {
-  ACCEPTED: { label: '通过', color: 'emerald' },
+  ACCEPTED: { label: '通过', color: 'green' },
   WRONG_ANSWER: { label: '答案错误', color: 'red' },
   RUNTIME_ERROR: { label: '运行错误', color: 'red' },
   TIME_LIMIT_EXCEEDED: { label: '超时', color: 'orange' },
@@ -31,7 +31,7 @@ const columns = [
     customRender: ({ record }: { record: QuestionSubmission }) =>
       h(Button, {
         type: 'link',
-        class: 'p-0 text-cyan-300 hover:text-cyan-200',
+        class: 'p-0 text-[#007AFF] hover:text-[#0056D3]',
         onClick: () => goQuestion(record.questionId),
       }, () => questions.value[record.questionId]?.title || '题目' + record.questionId),
   },
@@ -47,19 +47,19 @@ const columns = [
     dataIndex: 'passedCount',
     key: 'passedCount',
     customRender: ({ record }: { record: QuestionSubmission }) =>
-      h('span', { class: 'text-slate-300' }, `${record.passedCount}/${record.totalCount}`),
+      h('span', { class: 'text-[#1D1D1F]' }, `${record.passedCount}/${record.totalCount}`),
   },
   {
     title: '语言',
     dataIndex: 'language',
     key: 'language',
-    customRender: ({ text }: { text: string }) => h('span', { class: 'text-slate-400' }, text),
+    customRender: ({ text }: { text: string }) => h('span', { class: 'text-[#6E6E73]' }, text),
   },
   {
     title: '提交时间',
     dataIndex: 'createdAt',
     key: 'createdAt',
-    customRender: ({ text }: { text: string }) => h('span', { class: 'text-slate-400' }, text),
+    customRender: ({ text }: { text: string }) => h('span', { class: 'text-[#6E6E73]' }, text),
   },
   {
     title: '操作',
@@ -67,7 +67,7 @@ const columns = [
     customRender: ({ record }: { record: QuestionSubmission }) =>
       h(Button, {
         type: 'link',
-        class: 'p-0 text-cyan-400 hover:text-cyan-300',
+        class: 'p-0 text-[#007AFF] hover:text-[#0056D3]',
         onClick: () => goQuestion(record.questionId),
       }, () => '继续做题'),
   },
@@ -122,17 +122,17 @@ const ReloadOutlinedIcon = ReloadOutlined
       <div class="mb-8 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/20"
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#007AFF] text-white shadow-sm"
           >
             <HistoryOutlinedIcon />
           </div>
           <div>
-            <h1 class="text-3xl font-bold text-white">提交记录</h1>
-            <p class="m-0 text-sm text-slate-400">查看你的所有做题记录与判题结果</p>
+            <h1 class="text-3xl font-bold tracking-tight text-[#1D1D1F]">提交记录</h1>
+            <p class="m-0 text-[13px] text-[#6E6E73]">查看你的所有做题记录与判题结果</p>
           </div>
         </div>
         <a-button
-          class="border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white"
+          class="border-black/[0.06] text-[#1D1D1F] hover:!bg-[#F5F5F7]"
           :loading="loading"
           @click="fetchSubmissions"
         >
@@ -142,7 +142,7 @@ const ReloadOutlinedIcon = ReloadOutlined
       </div>
 
       <!-- 提交记录列表 -->
-      <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 shadow-xl shadow-black/20 backdrop-blur-sm"
+      <div class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm shadow-black/[0.02]"
       >
         <a-table
           :columns="columns"

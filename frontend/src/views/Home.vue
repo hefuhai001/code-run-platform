@@ -172,22 +172,22 @@ const ReloadOutlinedIcon = ReloadOutlined
 <template>
   <AppLayout>
     <div class="mx-auto max-w-7xl p-6">
-      <div class="grid h-[calc(100vh-7rem)] grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="grid h-[calc(100vh-4.75rem)] grid-cols-1 gap-5 lg:grid-cols-2">
         <!-- 左侧编辑器 -->
         <div
-          class="group flex min-h-0 flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5 shadow-2xl shadow-black/20 backdrop-blur-sm transition-all hover:border-cyan-500/20"
+          class="group flex min-h-0 flex-col rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm shadow-black/[0.02] transition-all"
         >
           <div class="mb-4 flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"></div>
-              <span class="text-sm font-semibold tracking-wide text-slate-300">源代码</span>
+              <div class="h-2 w-2 rounded-full bg-[#007AFF]"></div>
+              <span class="text-[13px] font-semibold text-[#1D1D1F]">源代码</span>
             </div>
-            <a-tag color="cyan" class="border-0 bg-cyan-500/10 text-cyan-300">
+            <a-tag color="blue" class="border-0 bg-[#007AFF]/10 text-[#007AFF]">
               {{ languageLabel }}
             </a-tag>
           </div>
 
-          <div class="flex-1 min-h-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-950"
+          <div class="flex-1 min-h-0 overflow-hidden rounded-xl border border-black/[0.06] bg-[#FAFAFA]"
           >
             <CodeEditor v-model="code" :language="currentLanguage" />
           </div>
@@ -199,12 +199,12 @@ const ReloadOutlinedIcon = ReloadOutlined
               style="width: 140px"
               @change="handleLanguageChange"
             />
-            <a-button type="primary" :loading="loading" class="shadow-lg shadow-cyan-500/20" @click="runCode"
+            <a-button type="primary" :loading="loading" class="shadow-sm" @click="runCode"
               >
               <PlayCircleOutlinedIcon />
               运行
             </a-button>
-            <a-button class="border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white" @click="reset"
+            <a-button class="border-black/[0.06] text-[#1D1D1F] hover:bg-[#F5F5F7]" @click="reset"
               >
               <ReloadOutlinedIcon />
               重置
@@ -213,29 +213,29 @@ const ReloadOutlinedIcon = ReloadOutlined
         </div>
 
         <!-- 右侧参数与结果 -->
-        <div class="flex min-h-0 flex-col gap-6">
+        <div class="flex min-h-0 flex-col gap-5">
           <div
-            class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5 shadow-xl shadow-black/20 backdrop-blur-sm"
+            class="rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm shadow-black/[0.02]"
           >
             <div class="mb-3 flex items-center gap-2">
-              <div class="h-2 w-2 rounded-full bg-amber-400"></div>
-              <span class="text-sm font-semibold text-slate-300">运行参数</span>
+              <div class="h-2 w-2 rounded-full bg-[#FF9500]"></div>
+              <span class="text-[13px] font-semibold text-[#1D1D1F]">运行参数</span>
             </div>
             <a-textarea
               v-model:value="argsInput"
               :rows="3"
               placeholder="每行输入一个参数，如：&#10;hello&#10;world"
-              class="border-slate-700 bg-slate-950 text-slate-200 placeholder:text-slate-600"
+              class="border-black/[0.06] bg-[#FAFAFA] text-[#1D1D1F] placeholder:text-[#8E8E93]"
             />
           </div>
 
           <div
-            class="flex flex-1 flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5 shadow-xl shadow-black/20 backdrop-blur-sm"
+            class="flex flex-1 flex-col rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm shadow-black/[0.02]"
           >
             <div class="mb-4 flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <div class="h-2 w-2 rounded-full bg-emerald-400"></div>
-                <span class="text-sm font-semibold text-slate-300">运行结果</span>
+                <div class="h-2 w-2 rounded-full bg-[#34C759]"></div>
+                <span class="text-[13px] font-semibold text-[#1D1D1F]">运行结果</span>
               </div>
               <a-tag
                 v-if="output.status"
@@ -247,8 +247,8 @@ const ReloadOutlinedIcon = ReloadOutlined
             </div>
 
             <pre
-              class="flex-1 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-5 font-mono text-sm leading-relaxed text-slate-300 whitespace-pre-wrap break-words"
-              :class="{ 'text-red-400': output.isError }"
+              class="flex-1 overflow-auto rounded-xl border border-black/[0.06] bg-[#FAFAFA] p-5 font-mono text-[13px] leading-relaxed text-[#1D1D1F] whitespace-pre-wrap break-words"
+              :class="{ 'text-[#FF3B30]': output.isError }"
             >{{ output.text || '点击“运行”查看结果' }}</pre>
           </div>
         </div>
