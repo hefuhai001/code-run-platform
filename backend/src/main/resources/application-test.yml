@@ -58,7 +58,7 @@ spring:
 
 # Docker（Worker 专属，Master 忽略此项）
 docker:
-  host: ${DOCKER_HOST:tcp://172.19.75.227:2375}
+  host: ${DOCKER_HOST:tcp://127.0.0.1:2375}
   tls-verify: ${DOCKER_TLS_VERIFY:false}
   container-name: ${DOCKER_CONTAINER:code-workspace}
   cert-path: ${DOCKER_CERT_PATH:classpath:docker-certs}

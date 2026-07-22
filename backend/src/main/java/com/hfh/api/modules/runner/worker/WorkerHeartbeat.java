@@ -58,7 +58,7 @@ public class WorkerHeartbeat {
     public void heartbeat() {
         WorkerHeartbeatInfo info = buildHeartbeatInfo();
         workerRegistryService.heartbeat(info);
-        log.info("Worker 心跳上报: {}", toJson(info));
+        // log.info("Worker 心跳上报: {}", toJson(info));
     }
 
     private WorkerHeartbeatInfo buildHeartbeatInfo() {
