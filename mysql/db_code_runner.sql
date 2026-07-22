@@ -100,3 +100,9 @@ INSERT INTO `question_test_case` (`question_id`, `input`, `expected_output`, `is
 VALUES (2, '4 9\n2 7 11 15\n', '0 1\n', 1, 1),
        (2, '3 6\n3 2 4\n', '1 2\n', 0, 2),
        (2, '2 6\n3 3\n', '0 1\n', 0, 3);
+
+-- 初始管理员账号（密码：123456，bcrypt加密）
+-- 如果不需要默认管理员，可以注释掉
+INSERT INTO `user` (`id`, `username`, `email`, `password`, `nickname`, `role`, `status`, `email_verified`)
+VALUES (1, 'admin', 'admin@example.com', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5E', '管理员', 'admin', 1, 1);
+
