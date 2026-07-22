@@ -34,7 +34,7 @@ export interface Question {
   title: string
   difficulty: number
   content: string
-  functionSignature: string
+  functionSignature: Record<string, string>
   supportedLanguages: string[]
   timeLimit: number
   memoryLimit: number

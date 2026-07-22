@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS `question`
     `title`                VARCHAR(128) NOT NULL COMMENT '题目标题',
     `difficulty`           TINYINT      NOT NULL DEFAULT 1 COMMENT '难度：1简单 2中等 3困难',
     `content`              TEXT         NOT NULL COMMENT '题目描述（Markdown）',
-    `function_signature`   VARCHAR(255) NULL COMMENT '函数签名示例',
+    `function_signature`   JSON         NULL COMMENT '各语言函数签名 {"language": "signature"}',
     `supported_languages`  JSON         NULL COMMENT '支持的编程语言列表',
     `time_limit`           INT          NOT NULL DEFAULT 1000 COMMENT '单用例时间限制 ms',
     `memory_limit`         INT          NOT NULL DEFAULT 256 COMMENT '内存限制 MB',
@@ -79,27 +79,27 @@ CREATE TABLE IF NOT EXISTS `question_submission`
 INSERT INTO `question` (`id`, `title`, `difficulty`, `content`, `function_signature`, `supported_languages`, `time_limit`, `memory_limit`, `status`)
 VALUES (1, 'A + B 问题', 1,
         '## 题目描述\n\n输入两个整数 A 和 B，输出它们的和。\n\n## 输入格式\n\n一行两个整数 A 和 B。\n\n## 输出格式\n\n一个整数，表示 A + B。\n\n## 数据范围\n\n-10^9 ≤ A, B ≤ 10^9',
-        'int main() { ... }',
+        '{"c": "int main() {\\n    int a, b;\\n    scanf(\\"%d %d\\", &a, &b);\\n    printf(\\"%d\\\\n\\", a + b);\\n    return 0;\\n}", "cpp": "int main() {\\n    int a, b;\\n    std::cin >> a >> b;\\n    std::cout << a + b << std::endl;\\n    return 0;\\n}", "java": "public class Main {\\n    public static void main(String[] args) {\\n        // 读取输入并输出结果\\n    }\\n}", "python": "def solve():\\n    # 读取输入并输出结果\\n    pass\\n\\nsolve()", "javascript": "function solve() {\\n    // 读取输入并输出结果\\n}\\n\\nsolve();", "go": "package main\\n\\nimport \\"fmt\\"\\n\\nfunc main() {\\n    var a, b int\\n    fmt.Scan(&a, &b)\\n    fmt.Println(a + b)\\n}", "rust": "fn main() {\\n    // 读取输入并输出结果\\n}"}',
         '["c", "cpp", "java", "python", "javascript", "go", "rust"]',
         1000, 256, 1);
 
 INSERT INTO `question_test_case` (`question_id`, `input`, `expected_output`, `is_sample`, `sort_order`)
-VALUES (1, '1 2\n', '3\n', 1, 1),
-       (1, '5 7\n', '12\n', 0, 2),
-       (1, '-1 1\n', '0\n', 0, 3);
+VALUES (1, '1 2\\n', '3\\n', 1, 1),
+       (1, '5 7\\n', '12\\n', 0, 2),
+       (1, '-1 1\\n', '0\\n', 0, 3);
 
 -- 示例题目：两数之和（输出下标）
 INSERT INTO `question` (`id`, `title`, `difficulty`, `content`, `function_signature`, `supported_languages`, `time_limit`, `memory_limit`, `status`)
 VALUES (2, '两数之和', 1,
         '## 题目描述\n\n给定一个整数数组 nums 和一个整数目标值 target，请你在该数组中找出和为目标值 target 的两个整数，并输出它们的下标（从 0 开始）。\n\n## 输入格式\n\n第一行：n target\n第二行：n 个整数\n\n## 输出格式\n\n两个整数，表示下标。\n\n## 数据范围\n\n2 ≤ nums.length ≤ 10^4，-10^9 ≤ nums[i] ≤ 10^9',
-        'twoSum(int[] nums, int target)',
+        '{"c": "\\/\\/ twoSum 函数签名\\nvoid twoSum(int* nums, int numsSize, int target, int* returnSize);", "cpp": "\\/\\/ twoSum 函数签名\\nstd::vector<int> twoSum(std::vector<int>& nums, int target);", "java": "public class Main {\\n    public static int[] twoSum(int[] nums, int target) {\\n        \\/\\/ 实现逻辑\\n    }\\n}", "python": "def two_sum(nums: list[int], target: int) -> list[int]:\\n    # 实现逻辑\\n    pass", "javascript": "function twoSum(nums, target) {\\n    \\/\\/ 实现逻辑\\n}", "go": "package main\\n\\nfunc twoSum(nums []int, target int) []int {\\n    \\/\\/ 实现逻辑\\n}", "rust": "fn two_sum(nums: Vec<i32>, target: i32) -> Vec<usize> {\\n    \\/\\/ 实现逻辑\\n}"}',
         '["c", "cpp", "java", "python", "javascript", "go", "rust"]',
         1000, 256, 1);
 
 INSERT INTO `question_test_case` (`question_id`, `input`, `expected_output`, `is_sample`, `sort_order`)
-VALUES (2, '4 9\n2 7 11 15\n', '0 1\n', 1, 1),
-       (2, '3 6\n3 2 4\n', '1 2\n', 0, 2),
-       (2, '2 6\n3 3\n', '0 1\n', 0, 3);
+VALUES (2, '4 9\\n2 7 11 15\\n', '0 1\\n', 1, 1),
+       (2, '3 6\\n3 2 4\\n', '1 2\\n', 0, 2),
+       (2, '2 6\\n3 3\\n', '0 1\\n', 0, 3);
 
 -- 初始管理员账号（密码：123456，bcrypt加密）
 -- 如果不需要默认管理员，可以注释掉

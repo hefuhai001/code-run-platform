@@ -73,8 +73,7 @@ async function fetchQuestion() {
       const firstLang = question.value.supportedLanguages?.[0]
       if (firstLang) {
         currentLanguage.value = firstLang
-        const lang = languages.find((l) => l.value === firstLang)
-        code.value = lang?.defaultCode || ''
+        code.value = getDefaultCode(firstLang)
       }
     } else {
       message.error(res.data.message || '加载失败')
@@ -101,8 +100,17 @@ function handleLanguageChange(value: string) {
   const lang = languages.find((l) => l.value === value)
   if (lang) {
     currentLanguage.value = value
-    code.value = lang.defaultCode
+    code.value = getDefaultCode(value)
   }
+}
+
+function getDefaultCode(language: string): string {
+  const signature = question.value?.functionSignature?.[language]
+  if (signature) {
+    return signature
+  }
+  const lang = languages.find((l) => l.value === language)
+  return lang?.defaultCode || ''
 }
 
 async function handleRun() {
