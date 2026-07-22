@@ -61,7 +61,7 @@ async function handleLogin() {
       userStore.setToken(res.data.data.token)
       userStore.setUserInfo(res.data.data.user)
       message.success('登录成功')
-      router.push('/')
+      router.push('/home')
     } else {
       message.error(res.data.msg)
     }
@@ -74,61 +74,61 @@ async function handleLogin() {
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center bg-[#F5F5F7]">
-    <div class="w-full max-w-[420px] rounded-2xl border border-black/[0.06] bg-white p-10 shadow-lg shadow-black/[0.06]">
+  <div class="flex min-h-screen items-center justify-center bg-background">
+    <div class="w-full max-w-[420px] rounded-2xl border border-black/6 bg-surface p-10 shadow-lg shadow-black/6">
       <div class="mb-6 text-center">
-        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#007AFF] text-2xl font-bold text-white shadow-sm">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-2xl font-bold text-surface shadow-sm">
           C
         </div>
-        <h1 class="mb-1 text-2xl font-bold text-[#1D1D1F]">Code Run Platform</h1>
-        <p class="m-0 text-sm text-[#6E6E73]">欢迎回来</p>
+        <h1 class="mb-1 text-2xl font-bold text-text">Code Run Platform</h1>
+        <p class="m-0 text-sm text-text-secondary">欢迎回来</p>
       </div>
 
-      <div class="mb-6 flex border-b border-black/[0.06]">
+      <div class="mb-6 flex border-b border-black/6">
         <div
-          class="relative flex-1 cursor-pointer py-3 text-center text-[13px] text-[#6E6E73] transition-colors"
-          :class="{ 'text-[#007AFF] font-semibold': loginType === 'password' }"
+          class="relative flex-1 cursor-pointer py-3 text-center text-[13px] text-text-secondary transition-colors"
+          :class="{ 'text-primary font-semibold': loginType === 'password' }"
           @click="toggleLoginType('password')"
         >
           密码登录
           <span
             v-if="loginType === 'password'"
-            class="absolute left-1/2 -bottom-px h-0.5 w-12 -translate-x-1/2 bg-[#007AFF]"
+            class="absolute left-1/2 -bottom-px h-0.5 w-12 -translate-x-1/2 bg-primary"
           />
         </div>
         <div
-          class="relative flex-1 cursor-pointer py-3 text-center text-[13px] text-[#6E6E73] transition-colors"
-          :class="{ 'text-[#007AFF] font-semibold': loginType === 'email_code' }"
+          class="relative flex-1 cursor-pointer py-3 text-center text-[13px] text-text-secondary transition-colors"
+          :class="{ 'text-primary font-semibold': loginType === 'email_code' }"
           @click="toggleLoginType('email_code')"
         >
           邮箱验证码
           <span
             v-if="loginType === 'email_code'"
-            class="absolute left-1/2 -bottom-px h-0.5 w-12 -translate-x-1/2 bg-[#007AFF]"
+            class="absolute left-1/2 -bottom-px h-0.5 w-12 -translate-x-1/2 bg-primary"
           />
         </div>
       </div>
 
       <div v-if="loginType === 'password'">
         <a-input v-model:value="account" size="large" placeholder="用户名或邮箱" class="mb-4">
-          <template #prefix><UserOutlined class="text-[#8E8E93]" /></template>
+          <template #prefix><UserOutlined class="text-text-tertiary" /></template>
         </a-input>
 
         <a-input-password v-model:value="password" size="large" placeholder="密码" class="mb-4">
-          <template #prefix><LockOutlined class="text-[#8E8E93]" /></template>
+          <template #prefix><LockOutlined class="text-text-tertiary" /></template>
         </a-input-password>
       </div>
 
       <div v-else>
         <a-input v-model:value="email" size="large" placeholder="邮箱" class="mb-4">
-          <template #prefix><MailOutlined class="text-[#8E8E93]" /></template>
+          <template #prefix><MailOutlined class="text-text-tertiary" /></template>
         </a-input>
 
         <div class="flex gap-2 mb-4">
           <a-input v-model:value="code" size="large" placeholder="邮箱验证码" class="flex-1">
-            <template #prefix><SafetyOutlined class="text-[#8E8E93]" /></template>
+            <template #prefix><SafetyOutlined class="text-text-tertiary" /></template>
           </a-input>
-          <a-button size="large" @click="openCaptchaModal" class="whitespace-nowrap border-black/[0.06] text-[#1D1D1F]">
+          <a-button size="large" @click="openCaptchaModal" class="whitespace-nowrap border-black/6 text-text">
             获取验证码
           </a-button>
         </div>
@@ -139,14 +139,14 @@ async function handleLogin() {
         size="large"
         block
         :loading="loading"
-        class="bg-[#007AFF] hover:!bg-[#0056D3] border-[#007AFF] hover:!border-[#0056D3]"
+        class="bg-primary hover:!bg-primary-dark border-primary hover:!border-primary-dark"
         @click="handleLogin"
       >
         登录
       </a-button>
 
-      <div class="mt-4 text-center text-[13px] text-[#6E6E73]">
-        还没有账号？<router-link to="/register" class="text-[#007AFF] hover:text-[#0056D3]">立即注册</router-link>
+      <div class="mt-4 text-center text-[13px] text-text-secondary">
+        还没有账号？<router-link to="/register" class="text-primary hover:text-primary-dark">立即注册</router-link>
       </div>
     </div>
 

@@ -22,9 +22,7 @@ const navItems = [
 ]
 
 const isActive = (item: typeof navItems[0]) => {
-  if (route.path === item.path) return true
-  if (route.path.startsWith(item.path)) return true
-  return false
+  return route.path === item.path || route.path.startsWith(item.path + '/')
 }
 
 function navigate(path: string) {
@@ -55,23 +53,23 @@ const DownOutlinedIcon = DownOutlined
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#F5F5F7] font-sans selection:bg-primary/20 text-[#1D1D1F]">
+  <div class="min-h-screen bg-background font-sans text-text selection:bg-primary/20">
     <!-- 顶部导航栏 -->
     <nav
-      class="fixed top-0 left-0 right-0 z-50 h-[52px] border-b border-black/[0.06] bg-white/80 backdrop-blur-xl"
+      class="fixed top-0 left-0 right-0 z-50 h-13 border-b border-black/6 bg-surface/80 backdrop-blur-xl"
     >
       <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
         <!-- Logo -->
         <div class="flex items-center gap-8">
-          <div class="group flex cursor-pointer items-center gap-3" @click="navigate('/')">
+          <div class="group flex cursor-pointer items-center gap-3" @click="navigate('/home')">
             <div
-              class="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#007AFF] text-sm font-semibold text-white shadow-sm transition-all duration-200 group-hover:bg-[#0056D3]"
+              class="relative flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-surface shadow-sm transition-all duration-200 group-hover:bg-primary-dark"
             >
               C
             </div>
             <div class="flex flex-col">
-              <span class="text-sm font-semibold tracking-tight text-[#1D1D1F]">CodeRun</span>
-              <span class="text-[10px] font-medium text-[#8E8E93]">Platform</span>
+              <span class="text-sm font-semibold tracking-tight text-text">CodeRun</span>
+              <span class="text-[10px] font-medium text-text-secondary">Platform</span>
             </div>
           </div>
 
@@ -83,8 +81,8 @@ const DownOutlinedIcon = DownOutlined
               class="group relative flex items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all duration-200"
               :class="[
                 isActive(item)
-                  ? 'text-[#007AFF] bg-[#007AFF]/10'
-                  : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/[0.04]',
+                  ? 'text-primary bg-primary/10'
+                  : 'text-text-secondary hover:text-text hover:bg-black/4',
               ]"
               @click="navigate(item.path)"
             >
@@ -98,37 +96,37 @@ const DownOutlinedIcon = DownOutlined
         <div class="flex items-center gap-4">
           <a-dropdown placement="bottomRight">
             <div
-              class="flex cursor-pointer items-center gap-2 rounded-full bg-[#F5F5F7] px-2.5 py-1.5 transition-all hover:bg-[#E8E8ED]"
+              class="flex cursor-pointer items-center gap-2 rounded-full bg-background px-2.5 py-1.5 transition-all hover:bg-surface-hover"
             >
               <div
                 v-if="userAvatar"
-                class="h-7 w-7 overflow-hidden rounded-full ring-1 ring-black/[0.06]"
+                class="h-7 w-7 overflow-hidden rounded-full ring-1 ring-black/6"
               >
                 <img :src="userAvatar" alt="avatar" class="h-full w-full object-cover" />
               </div>
               <div
                 v-else
-                class="flex h-7 w-7 items-center justify-center rounded-full bg-[#007AFF] text-xs font-semibold text-white"
+                class="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-semibold text-surface"
               >
                 {{ AvatarLetter }}
               </div>
-              <span class="hidden text-[13px] font-medium text-[#1D1D1F] sm:inline">
+              <span class="hidden text-[13px] font-medium text-text sm:inline">
                 {{ userDisplayName }}
               </span>
-              <DownOutlinedIcon class="text-xs text-[#8E8E93]" />
+              <DownOutlinedIcon class="text-xs text-text-secondary" />
             </div>
             <template #overlay>
-              <a-menu class="border border-black/[0.06] bg-white/95 shadow-xl shadow-black/10">
-                <a-menu-item key="submissions" class="hover:!bg-[#F5F5F7]" @click="router.push('/submissions')"
+              <a-menu class="border border-black/6 bg-surface/95 shadow-xl shadow-black/10">
+                <a-menu-item key="submissions" class="hover:!bg-background" @click="router.push('/submissions')"
                 >
-                  <HistoryOutlined class="text-[#6E6E73]" />
-                  <span class="text-[#1D1D1F]">提交记录</span>
+                  <HistoryOutlined class="text-text-secondary" />
+                  <span class="text-text">提交记录</span>
                 </a-menu-item>
-                <a-menu-divider class="bg-black/[0.06]" />
-                <a-menu-item key="logout" class="hover:!bg-[#F5F5F7]" @click="handleLogout"
+                <a-menu-divider class="bg-black/6" />
+                <a-menu-item key="logout" class="hover:!bg-background" @click="handleLogout"
                 >
-                  <LogoutOutlined class="text-[#FF3B30]" />
-                  <span class="text-[#FF3B30]">退出登录</span>
+                  <LogoutOutlined class="text-error" />
+                  <span class="text-error">退出登录</span>
                 </a-menu-item>
               </a-menu>
             </template>
@@ -138,7 +136,7 @@ const DownOutlinedIcon = DownOutlined
     </nav>
 
     <!-- 主内容区 -->
-    <main class="min-h-screen pt-[52px]">
+    <main class="h-screen pt-13">
       <router-view />
     </main>
   </div>

@@ -169,7 +169,7 @@ public class QuestionServiceImpl implements QuestionService {
             CreateTaskRequest req = new CreateTaskRequest();
             req.setLanguage(language);
             req.setCode(code);
-            req.setArgs(List.of());
+            req.setArgs(parseArgs(tc.getInput()));
 
             cn.dev33.satoken.util.SaResult createRes = codeRunService.createAndExecuteTask(req);
             Map<String, Object> data = (Map<String, Object>) createRes.getData();
@@ -271,5 +271,18 @@ public class QuestionServiceImpl implements QuestionService {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    private List<String> parseArgs(String input) {
+        if (!StringUtils.hasText(input)) {
+            return List.of();
+        }
+        List<String> args = new ArrayList<>();
+        for (String token : input.split("[\\s\\r\\n]+")) {
+            if (!token.isEmpty()) {
+                args.add(token);
+            }
+        }
+        return args.isEmpty() ? List.of() : args;
     }
 }

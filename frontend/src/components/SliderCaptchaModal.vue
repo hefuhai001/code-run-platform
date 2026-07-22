@@ -133,7 +133,7 @@ function handleCancel() {
   >
     <div class="flex flex-col gap-3 py-2">
       <div
-        class="relative mx-auto w-[280px] h-[155px] rounded-xl overflow-hidden bg-[#F5F5F7]"
+        class="relative mx-auto w-[280px] h-[155px] rounded-xl overflow-hidden bg-background"
       >
         <img :src="backgroundImage" alt="background" class="w-full h-full object-cover block" />
         <div
@@ -146,13 +146,13 @@ function handleCancel() {
         </div>
       </div>
 
-      <div class="relative mx-auto w-[280px] h-10 bg-[#F5F5F7] rounded-full overflow-hidden select-none touch-none">
-        <div class="absolute inset-0 flex items-center justify-center text-[13px] text-[#8E8E93] pointer-events-none">
+      <div class="relative mx-auto w-[280px] h-10 bg-background rounded-full overflow-hidden select-none touch-none">
+        <div class="absolute inset-0 flex items-center justify-center text-[13px] text-text-tertiary pointer-events-none">
           {{ verified ? '验证通过' : '拖动滑块完成拼图' }}
         </div>
         <div
-          class="absolute top-0 left-0 w-10 h-10 rounded-full bg-[#007AFF] flex items-center justify-center text-white cursor-pointer transition-all duration-200"
-          :class="{ 'bg-[#34C759]': verified, 'transition-none': dragging }"
+          class="absolute top-0 left-0 w-10 h-10 rounded-full bg-primary flex items-center justify-center text-surface cursor-pointer transition-all duration-200"
+          :class="{ 'bg-success': verified, 'transition-none': dragging }"
           :style="{ left: sliderLeft + 'px' }"
           @mousedown="startDrag"
           @touchstart.prevent="startDrag"
@@ -163,7 +163,7 @@ function handleCancel() {
       </div>
 
       <div
-        class="text-center text-[13px] text-[#007AFF] cursor-pointer hover:text-[#0056D3]"
+        class="text-center text-[13px] text-primary cursor-pointer hover:text-primary-dark"
         @click="loadCaptcha"
       >
         刷新验证码

@@ -76,9 +76,9 @@ function getTaskStatusMeta(status: string): TaskStatusMeta {
 
 function parseArgs(input: string): string[] {
   return input
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0)
+    .split(/[\s\r\n]+/)
+    .map((token) => token.trim())
+    .filter((token) => token.length > 0)
 }
 
 async function pollResult(exeName: string, maxAttempts = 30) {
@@ -169,87 +169,87 @@ const ReloadOutlinedIcon = ReloadOutlined
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl p-6">
-      <div class="grid h-[calc(100vh-4.75rem)] grid-cols-1 gap-5 lg:grid-cols-2">
-        <!-- 左侧编辑器 -->
+  <div class="mx-auto h-[calc(100vh-3.25rem)] max-w-7xl p-6">
+    <div class="grid h-full grid-cols-1 gap-5 lg:grid-cols-2">
+      <!-- 左侧编辑器 -->
+      <div
+        class="group flex min-h-0 flex-col rounded-2xl border border-black/6 bg-surface p-5 shadow-sm shadow-black/2 transition-all"
+      >
+        <div class="mb-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="h-2 w-2 rounded-full bg-primary"></div>
+            <span class="text-[13px] font-semibold text-text">源代码</span>
+          </div>
+          <a-tag color="blue" class="border-0 bg-primary/10 text-primary">
+            {{ languageLabel }}
+          </a-tag>
+        </div>
+
+        <div class="flex-1 min-h-0 overflow-hidden rounded-xl border border-black/6 bg-surface-raised"
+        >
+          <CodeEditor v-model="code" :language="currentLanguage" />
+        </div>
+
+        <div class="mt-4 flex items-center gap-3">
+          <a-select
+            :value="currentLanguage"
+            :options="languages"
+            style="width: 140px"
+            @change="handleLanguageChange"
+          />
+          <a-button type="primary" :loading="loading" class="shadow-sm" @click="runCode"
+            >
+            <PlayCircleOutlinedIcon />
+            运行
+          </a-button>
+          <a-button class="border-black/6 text-text hover:bg-background" @click="reset"
+            >
+            <ReloadOutlinedIcon />
+            重置
+          </a-button>
+        </div>
+      </div>
+
+      <!-- 右侧参数与结果 -->
+      <div class="flex min-h-0 flex-col gap-5">
         <div
-          class="group flex min-h-0 flex-col rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm shadow-black/[0.02] transition-all"
+          class="rounded-2xl border border-black/6 bg-surface p-5 shadow-sm shadow-black/2"
+        >
+          <div class="mb-3 flex items-center gap-2">
+            <div class="h-2 w-2 rounded-full bg-warning"></div>
+            <span class="text-[13px] font-semibold text-text">运行参数</span>
+          </div>
+          <a-textarea
+            v-model:value="argsInput"
+            :rows="3"
+            placeholder="每行输入一个参数，如：&#10;hello&#10;world"
+            class="border-black/6 bg-surface-raised text-text placeholder:text-text-tertiary"
+          />
+        </div>
+
+        <div
+          class="flex flex-1 flex-col rounded-2xl border border-black/6 bg-surface p-5 shadow-sm shadow-black/2"
         >
           <div class="mb-4 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <div class="h-2 w-2 rounded-full bg-[#007AFF]"></div>
-              <span class="text-[13px] font-semibold text-[#1D1D1F]">源代码</span>
+            <div class="flex items-center gap-2">
+              <div class="h-2 w-2 rounded-full bg-success"></div>
+              <span class="text-[13px] font-semibold text-text">运行结果</span>
             </div>
-            <a-tag color="blue" class="border-0 bg-[#007AFF]/10 text-[#007AFF]">
-              {{ languageLabel }}
+            <a-tag
+              v-if="output.status"
+              :color="output.isError ? 'red' : output.status === '执行完成' ? 'green' : 'blue'"
+              class="border-0"
+            >
+              {{ output.status }}
             </a-tag>
           </div>
 
-          <div class="flex-1 min-h-0 overflow-hidden rounded-xl border border-black/[0.06] bg-[#FAFAFA]"
-          >
-            <CodeEditor v-model="code" :language="currentLanguage" />
-          </div>
-
-          <div class="mt-4 flex items-center gap-3">
-            <a-select
-              :value="currentLanguage"
-              :options="languages"
-              style="width: 140px"
-              @change="handleLanguageChange"
-            />
-            <a-button type="primary" :loading="loading" class="shadow-sm" @click="runCode"
-              >
-              <PlayCircleOutlinedIcon />
-              运行
-            </a-button>
-            <a-button class="border-black/[0.06] text-[#1D1D1F] hover:bg-[#F5F5F7]" @click="reset"
-              >
-              <ReloadOutlinedIcon />
-              重置
-            </a-button>
-          </div>
-        </div>
-
-        <!-- 右侧参数与结果 -->
-        <div class="flex min-h-0 flex-col gap-5">
-          <div
-            class="rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm shadow-black/[0.02]"
-          >
-            <div class="mb-3 flex items-center gap-2">
-              <div class="h-2 w-2 rounded-full bg-[#FF9500]"></div>
-              <span class="text-[13px] font-semibold text-[#1D1D1F]">运行参数</span>
-            </div>
-            <a-textarea
-              v-model:value="argsInput"
-              :rows="3"
-              placeholder="每行输入一个参数，如：&#10;hello&#10;world"
-              class="border-black/[0.06] bg-[#FAFAFA] text-[#1D1D1F] placeholder:text-[#8E8E93]"
-            />
-          </div>
-
-          <div
-            class="flex flex-1 flex-col rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm shadow-black/[0.02]"
-          >
-            <div class="mb-4 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <div class="h-2 w-2 rounded-full bg-[#34C759]"></div>
-                <span class="text-[13px] font-semibold text-[#1D1D1F]">运行结果</span>
-              </div>
-              <a-tag
-                v-if="output.status"
-                :color="output.isError ? 'red' : output.status === '执行完成' ? 'green' : 'blue'"
-                class="border-0"
-              >
-                {{ output.status }}
-              </a-tag>
-            </div>
-
-            <pre
-              class="flex-1 overflow-auto rounded-xl border border-black/[0.06] bg-[#FAFAFA] p-5 font-mono text-[13px] leading-relaxed text-[#1D1D1F] whitespace-pre-wrap break-words"
-              :class="{ 'text-[#FF3B30]': output.isError }"
-            >{{ output.text || '点击“运行”查看结果' }}</pre>
-          </div>
+          <pre
+            class="flex-1 overflow-auto rounded-xl border border-black/6 bg-surface-raised p-5 font-mono text-[13px] leading-relaxed text-text whitespace-pre-wrap break-words"
+            :class="{ 'text-error': output.isError }"
+          >{{ output.text || '点击“运行”查看结果' }}</pre>
         </div>
       </div>
     </div>
+  </div>
 </template>

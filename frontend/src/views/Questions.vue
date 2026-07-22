@@ -24,9 +24,9 @@ const difficultyOptions = [
 ]
 
 const difficultyMap: Record<number, { label: string; color: string; bg: string; text: string }> = {
-  1: { label: '简单', color: 'green', bg: 'bg-[#34C759]/10', text: 'text-[#34C759]' },
-  2: { label: '中等', color: 'orange', bg: 'bg-[#FF9500]/10', text: 'text-[#FF9500]' },
-  3: { label: '困难', color: 'red', bg: 'bg-[#FF3B30]/10', text: 'text-[#FF3B30]' },
+  1: { label: '简单', color: 'green', bg: 'bg-success/10', text: 'text-success' },
+  2: { label: '中等', color: 'orange', bg: 'bg-warning/10', text: 'text-warning' },
+  3: { label: '困难', color: 'red', bg: 'bg-error/10', text: 'text-error' },
 }
 
 async function fetchQuestions() {
@@ -78,94 +78,94 @@ const FilterOutlinedIcon = FilterOutlined
 <template>
   <div class="mx-auto max-w-7xl p-6">
     <!-- 页面标题 -->
-      <div class="mb-8">
-        <h1 class="text-3xl font-bold tracking-tight text-[#1D1D1F]">
-          题库
-          <span class="ml-2 text-sm font-normal text-[#6E6E73]">在线算法练习</span>
-        </h1>
-      </div>
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight text-text">
+        题库
+        <span class="ml-2 text-sm font-normal text-text-secondary">在线算法练习</span>
+      </h1>
+    </div>
 
-      <!-- 搜索过滤 -->
-      <div
-        class="mb-8 flex flex-col gap-4 rounded-2xl border border-black/[0.06] bg-white p-4 shadow-sm shadow-black/[0.02] sm:flex-row sm:items-center"
+    <!-- 搜索过滤 -->
+    <div
+      class="mb-8 flex flex-col gap-4 rounded-2xl border border-black/6 bg-surface p-4 shadow-sm shadow-black/2 sm:flex-row sm:items-center"
+    >
+      <div class="flex items-center gap-2 text-text-secondary">
+        <FilterOutlinedIcon />
+        <span class="text-[13px] font-medium">筛选</span>
+      </div>
+      <a-input-search
+        v-model:value="query.keyword"
+        placeholder="搜索题目"
+        class="flex-1"
+        @search="onSearch"
       >
-        <div class="flex items-center gap-2 text-[#6E6E73]">
-          <FilterOutlinedIcon />
-          <span class="text-[13px] font-medium">筛选</span>
+        <template #prefix>
+          <SearchOutlinedIcon class="text-text-tertiary" />
+        </template>
+      </a-input-search>
+      <a-select
+        v-model:value="query.difficulty"
+        :options="difficultyOptions"
+        style="width: 140px"
+        placeholder="难度"
+        @change="onSearch"
+      />
+    </div>
+
+    <!-- 题目卡片网格 -->
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        v-for="q in questions"
+        :key="q.id"
+        class="group relative cursor-pointer rounded-2xl border border-black/6 bg-surface p-6 shadow-sm shadow-black/2 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
+        @click="goDetail(q.id)"
+      >
+        <div class="mb-4 flex items-start justify-between">
+          <h3 class="text-base font-semibold text-text transition-colors group-hover:text-primary">
+            {{ q.title }}
+          </h3>
+          <TagComponent
+            :class="[
+              difficultyMap[q.difficulty]?.bg,
+              difficultyMap[q.difficulty]?.text,
+            ]"
+            class="border-0"
+          >
+            {{ difficultyMap[q.difficulty]?.label || '未知' }}
+          </TagComponent>
         </div>
-        <a-input-search
-          v-model:value="query.keyword"
-          placeholder="搜索题目"
-          class="flex-1"
-          @search="onSearch"
-        >
-          <template #prefix>
-            <SearchOutlinedIcon class="text-[#8E8E93]" />
-          </template>
-        </a-input-search>
-        <a-select
-          v-model:value="query.difficulty"
-          :options="difficultyOptions"
-          style="width: 140px"
-          placeholder="难度"
-          @change="onSearch"
-        />
-      </div>
 
-      <!-- 题目卡片网格 -->
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <div
-          v-for="q in questions"
-          :key="q.id"
-          class="group relative cursor-pointer rounded-2xl border border-black/[0.06] bg-white p-6 shadow-sm shadow-black/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#007AFF]/30 hover:shadow-md"
-          @click="goDetail(q.id)"
-        >
-          <div class="mb-4 flex items-start justify-between">
-            <h3 class="text-base font-semibold text-[#1D1D1F] transition-colors group-hover:text-[#007AFF]">
-              {{ q.title }}
-            </h3>
-            <TagComponent
-              :class="[
-                difficultyMap[q.difficulty]?.bg,
-                difficultyMap[q.difficulty]?.text,
-              ]"
-              class="border-0"
-            >
-              {{ difficultyMap[q.difficulty]?.label || '未知' }}
-            </TagComponent>
-          </div>
+        <div class="mb-4 line-clamp-2 text-[13px] leading-relaxed text-text-secondary">
+          {{ q.content.replace(/[#*_`]/g, '').slice(0, 100) }}...
+        </div>
 
-          <div class="mb-4 line-clamp-2 text-[13px] leading-relaxed text-[#6E6E73]">
-            {{ q.content.replace(/[#*_`]/g, '').slice(0, 100) }}...
-          </div>
-
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3 text-xs text-[#8E8E93]">
-              <span class="flex items-center gap-1">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#007AFF]"></span>
-                {{ q.supportedLanguages?.length || 0 }} 种语言
-              </span>
-              <span class="flex items-center gap-1">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#34C759]"></span>
-                {{ q.timeLimit }}ms
-              </span>
-            </div>
-            <span class="text-[13px] font-medium text-[#007AFF] opacity-0 transition-opacity group-hover:opacity-100">
-              开始做题 →
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3 text-xs text-text-tertiary">
+            <span class="flex items-center gap-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+              {{ q.supportedLanguages?.length || 0 }} 种语言
+            </span>
+            <span class="flex items-center gap-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+              {{ q.timeLimit }}ms
             </span>
           </div>
+          <span class="text-[13px] font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
+            开始做题 →
+          </span>
         </div>
       </div>
-
-      <!-- 分页 -->
-      <div class="mt-8 flex justify-center">
-        <a-pagination
-          v-model:current="query.pageNum"
-          v-model:page-size="query.pageSize"
-          :total="total"
-          show-size-changer
-          @change="onPageChange"
-        />
-      </div>
     </div>
+
+    <!-- 分页 -->
+    <div class="mt-8 flex justify-center">
+      <a-pagination
+        v-model:current="query.pageNum"
+        v-model:page-size="query.pageSize"
+        :total="total"
+        show-size-changer
+        @change="onPageChange"
+      />
+    </div>
+  </div>
 </template>

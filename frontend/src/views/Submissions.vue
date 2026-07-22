@@ -30,7 +30,7 @@ const columns = [
     customRender: ({ record }: { record: QuestionSubmission }) =>
       h(Button, {
         type: 'link',
-        class: 'p-0 text-[#007AFF] hover:text-[#0056D3]',
+        class: 'p-0 text-primary hover:text-primary-dark',
         onClick: () => goQuestion(record.questionId),
       }, () => questions.value[record.questionId]?.title || '题目' + record.questionId),
   },
@@ -46,19 +46,19 @@ const columns = [
     dataIndex: 'passedCount',
     key: 'passedCount',
     customRender: ({ record }: { record: QuestionSubmission }) =>
-      h('span', { class: 'text-[#1D1D1F]' }, `${record.passedCount}/${record.totalCount}`),
+      h('span', { class: 'text-text' }, `${record.passedCount}/${record.totalCount}`),
   },
   {
     title: '语言',
     dataIndex: 'language',
     key: 'language',
-    customRender: ({ text }: { text: string }) => h('span', { class: 'text-[#6E6E73]' }, text),
+    customRender: ({ text }: { text: string }) => h('span', { class: 'text-text-secondary' }, text),
   },
   {
     title: '提交时间',
     dataIndex: 'createdAt',
     key: 'createdAt',
-    customRender: ({ text }: { text: string }) => h('span', { class: 'text-[#6E6E73]' }, text),
+    customRender: ({ text }: { text: string }) => h('span', { class: 'text-text-secondary' }, text),
   },
   {
     title: '操作',
@@ -66,7 +66,7 @@ const columns = [
     customRender: ({ record }: { record: QuestionSubmission }) =>
       h(Button, {
         type: 'link',
-        class: 'p-0 text-[#007AFF] hover:text-[#0056D3]',
+        class: 'p-0 text-primary hover:text-primary-dark',
         onClick: () => goQuestion(record.questionId),
       }, () => '继续做题'),
   },
@@ -117,38 +117,38 @@ const ReloadOutlinedIcon = ReloadOutlined
 <template>
   <div class="mx-auto max-w-7xl p-6">
     <!-- 页面标题 -->
-      <div class="mb-8 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#007AFF] text-white shadow-sm"
-          >
-            <HistoryOutlinedIcon />
-          </div>
-          <div>
-            <h1 class="text-3xl font-bold tracking-tight text-[#1D1D1F]">提交记录</h1>
-            <p class="m-0 text-[13px] text-[#6E6E73]">查看你的所有做题记录与判题结果</p>
-          </div>
-        </div>
-        <a-button
-          class="border-black/[0.06] text-[#1D1D1F] hover:!bg-[#F5F5F7]"
-          :loading="loading"
-          @click="fetchSubmissions"
+    <div class="mb-8 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div
+          class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-surface shadow-sm"
         >
-          <ReloadOutlinedIcon />
-          刷新
-        </a-button>
+          <HistoryOutlinedIcon />
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight text-text">提交记录</h1>
+          <p class="m-0 text-[13px] text-text-secondary">查看你的所有做题记录与判题结果</p>
+        </div>
       </div>
-
-      <!-- 提交记录列表 -->
-      <div class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm shadow-black/[0.02]"
+      <a-button
+        class="border-black/6 text-text hover:!bg-background"
+        :loading="loading"
+        @click="fetchSubmissions"
       >
-        <a-table
-          :columns="columns"
-          :data-source="submissions"
-          :pagination="{ pageSize: 15 }"
-          row-key="id"
-          class="bg-transparent"
-        />
-      </div>
+        <ReloadOutlinedIcon />
+        刷新
+      </a-button>
     </div>
+
+    <!-- 提交记录列表 -->
+    <div class="overflow-hidden rounded-2xl border border-black/6 bg-surface shadow-sm shadow-black/2"
+    >
+      <a-table
+        :columns="columns"
+        :data-source="submissions"
+        :pagination="{ pageSize: 15 }"
+        row-key="id"
+        class="bg-transparent"
+      />
+    </div>
+  </div>
 </template>

@@ -36,9 +36,9 @@ const submissions = ref<QuestionSubmission[]>([])
 const activeTab = ref('result')
 
 const difficultyMap: Record<number, { label: string; color: string; bg: string; text: string }> = {
-  1: { label: '简单', color: 'green', bg: 'bg-[#34C759]/10', text: 'text-[#34C759]' },
-  2: { label: '中等', color: 'orange', bg: 'bg-[#FF9500]/10', text: 'text-[#FF9500]' },
-  3: { label: '困难', color: 'red', bg: 'bg-[#FF3B30]/10', text: 'text-[#FF3B30]' },
+  1: { label: '简单', color: 'green', bg: 'bg-success/10', text: 'text-success' },
+  2: { label: '中等', color: 'orange', bg: 'bg-warning/10', text: 'text-warning' },
+  3: { label: '困难', color: 'red', bg: 'bg-error/10', text: 'text-error' },
 }
 
 const statusMap: Record<string, { label: string; color: string }> = {
@@ -171,27 +171,28 @@ function statusColor(status: string) {
 }
 
 function outputClass(status: string) {
-  return status === 'ACCEPTED' ? 'text-[#34C759]' : 'text-[#FF3B30]'
+  return status === 'ACCEPTED' ? 'text-success' : 'text-error'
 }
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl p-6">
-    <!-- 页面头部 -->
+  <div class="mx-auto h-[calc(100vh-3.25rem)] max-w-7xl p-6">
+    <div class="flex h-full flex-col gap-5">
+      <!-- 页面头部 -->
       <div
-        class="mb-5 rounded-2xl border border-black/[0.06] bg-white p-4 shadow-sm shadow-black/[0.02]"
+        class="shrink-0 rounded-2xl border border-black/6 bg-surface p-4 shadow-sm shadow-black/2"
       >
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div class="flex items-center gap-4">
             <a-button
-              class="border-black/[0.06] text-[#1D1D1F] hover:!bg-[#F5F5F7]"
+              class="border-black/6 text-text hover:!bg-background"
               @click="router.push('/questions')"
             >
               <ArrowLeftOutlinedIcon />
               返回题库
             </a-button>
             <div v-if="question">
-              <h1 class="text-xl font-bold text-[#1D1D1F]">{{ question.title }}</h1>
+              <h1 class="text-xl font-bold text-text">{{ question.title }}</h1>
               <div class="mt-1 flex items-center gap-3">
                 <TagComponent
                   :class="[
@@ -202,7 +203,7 @@ function outputClass(status: string) {
                 >
                   {{ difficultyMap[question.difficulty]?.label || '未知' }}
                 </TagComponent>
-                <span class="flex items-center gap-1 text-[13px] text-[#6E6E73]">
+                <span class="flex items-center gap-1 text-[13px] text-text-secondary">
                   <ClockCircleOutlinedIcon />
                   {{ question.timeLimit }}ms
                 </span>
@@ -219,7 +220,7 @@ function outputClass(status: string) {
             />
             <a-button
               :loading="loading"
-              class="border-black/[0.06] bg-[#F5F5F7] text-[#1D1D1F] hover:!bg-[#E8E8ED]"
+              class="border-black/6 bg-background text-text hover:!bg-surface-hover"
               @click="handleRun"
             >
               <PlayCircleOutlinedIcon />
@@ -238,36 +239,36 @@ function outputClass(status: string) {
         </div>
       </div>
 
-      <div class="grid h-[calc(100vh-12rem)] grid-cols-1 gap-5 lg:grid-cols-2">
+      <div class="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-2">
         <!-- 左侧题目描述 -->
         <div
-          class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-sm shadow-black/[0.02]"
+          class="overflow-hidden rounded-2xl border border-black/6 bg-surface shadow-sm shadow-black/2"
         >
-          <div class="border-b border-black/[0.06] px-5 py-3.5">
+          <div class="border-b border-black/6 px-5 py-3.5">
             <div class="flex items-center gap-2">
-              <div class="h-2 w-2 rounded-full bg-[#007AFF]"></div>
-              <span class="text-[13px] font-semibold text-[#1D1D1F]">题目描述</span>
+              <div class="h-2 w-2 rounded-full bg-primary"></div>
+              <span class="text-[13px] font-semibold text-text">题目描述</span>
             </div>
           </div>
 
           <div class="h-[calc(100%-3.25rem)] overflow-auto p-5">
-            <div v-if="loading" class="text-center py-10 text-[#6E6E73]">加载中...</div>
+            <div v-if="loading" class="py-10 text-center text-text-secondary">加载中...</div>
             <div v-else-if="question">
               <div class="prose max-w-none">
-                <div class="text-[#1D1D1F] text-[15px] leading-relaxed">{{ question.content }}</div>
+                <div class="text-[15px] leading-relaxed text-text">{{ question.content }}</div>
               </div>
               <div v-if="sampleCases.length > 0" class="mt-8">
-                <h3 class="mb-4 flex items-center gap-2 text-base font-bold text-[#1D1D1F]">
-                  <CheckCircleOutlinedIcon class="text-[#34C759]" />
+                <h3 class="mb-4 flex items-center gap-2 text-base font-bold text-text">
+                  <CheckCircleOutlinedIcon class="text-success" />
                   示例用例
                 </h3>
-                <div v-for="(c, idx) in sampleCases" :key="c.id" class="mb-4 rounded-xl border border-black/[0.06] bg-[#FAFAFA] p-4"
+                <div v-for="(c, idx) in sampleCases" :key="c.id" class="mb-4 rounded-xl border border-black/6 bg-surface-raised p-4"
                 >
-                  <div class="mb-2 text-[13px] font-semibold text-[#007AFF]">示例 {{ idx + 1 }}</div>
-                  <div class="mb-1 text-xs text-[#8E8E93]">输入:</div>
-                  <pre class="mb-3 rounded-lg border border-black/[0.06] bg-white p-3 font-mono text-[13px] text-[#1D1D1F]">{{ c.input }}</pre>
-                  <div class="mb-1 text-xs text-[#8E8E93]">输出:</div>
-                  <pre class="rounded-lg border border-black/[0.06] bg-white p-3 font-mono text-[13px] text-[#1D1D1F]">{{ c.expectedOutput }}</pre>
+                  <div class="mb-2 text-[13px] font-semibold text-primary">示例 {{ idx + 1 }}</div>
+                  <div class="mb-1 text-xs text-text-tertiary">输入:</div>
+                  <pre class="mb-3 rounded-lg border border-black/6 bg-surface p-3 font-mono text-[13px] text-text">{{ c.input }}</pre>
+                  <div class="mb-1 text-xs text-text-tertiary">输出:</div>
+                  <pre class="rounded-lg border border-black/6 bg-surface p-3 font-mono text-[13px] text-text">{{ c.expectedOutput }}</pre>
                 </div>
               </div>
             </div>
@@ -277,15 +278,15 @@ function outputClass(status: string) {
         <!-- 右侧代码与结果 -->
         <div class="flex min-h-0 flex-col gap-5">
           <div
-            class="flex min-h-0 flex-1 flex-col rounded-2xl border border-black/[0.06] bg-white p-5 shadow-sm shadow-black/[0.02]"
+            class="flex min-h-0 flex-1 flex-col rounded-2xl border border-black/6 bg-surface p-5 shadow-sm shadow-black/2"
           >
             <div class="mb-3 flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <div class="h-2 w-2 rounded-full bg-[#007AFF]"></div>
-                <span class="text-[13px] font-semibold text-[#1D1D1F]">代码编辑器</span>
+                <div class="h-2 w-2 rounded-full bg-primary"></div>
+                <span class="text-[13px] font-semibold text-text">代码编辑器</span>
               </div>
             </div>
-            <div class="flex-1 overflow-hidden rounded-xl border border-black/[0.06] bg-[#FAFAFA]"
+            <div class="flex-1 overflow-hidden rounded-xl border border-black/6 bg-surface-raised"
             >
               <CodeEditor v-model="code" :language="currentLanguage" />
             </div>
@@ -293,7 +294,7 @@ function outputClass(status: string) {
 
           <a-tabs
             v-model:active-key="activeTab"
-            class="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-sm shadow-black/[0.02]"
+            class="rounded-2xl border border-black/6 bg-surface p-4 shadow-sm shadow-black/2"
           >
             <a-tab-pane key="result" tab="运行结果">
               <div v-if="judgeResult" class="max-h-[300px] overflow-auto">
@@ -304,17 +305,17 @@ function outputClass(status: string) {
                   >
                     {{ statusLabel(judgeResult.status) }}
                   </TagComponent>
-                  <span class="text-[13px] text-[#6E6E73]">
+                  <span class="text-[13px] text-text-secondary">
                     通过 {{ judgeResult.passedCount }}/{{ judgeResult.totalCount }}
                   </span>
                 </div>
                 <div
                   v-for="c in judgeResult.caseResults"
                   :key="c.index"
-                  class="mb-3 rounded-xl border border-black/[0.06] bg-[#FAFAFA] p-4"
+                  class="mb-3 rounded-xl border border-black/6 bg-surface-raised p-4"
                 >
                   <div class="mb-2 flex items-center justify-between">
-                    <span class="text-[13px] font-semibold text-[#1D1D1F]">用例 {{ c.index }}</span>
+                    <span class="text-[13px] font-semibold text-text">用例 {{ c.index }}</span>
                     <TagComponent
                       :color="statusColor(c.status)"
                       class="border-0"
@@ -323,20 +324,20 @@ function outputClass(status: string) {
                     </TagComponent>
                   </div>
                   <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
-                    <div v-if="c.expectedOutput" class="rounded-lg border border-black/[0.06] bg-white p-3"
+                    <div v-if="c.expectedOutput" class="rounded-lg border border-black/6 bg-surface p-3"
                     >
-                      <div class="mb-1 text-xs text-[#8E8E93]">期望输出</div>
-                      <pre class="m-0 font-mono text-[13px] text-[#1D1D1F]">{{ c.expectedOutput }}</pre>
+                      <div class="mb-1 text-xs text-text-tertiary">期望输出</div>
+                      <pre class="m-0 font-mono text-[13px] text-text">{{ c.expectedOutput }}</pre>
                     </div>
-                    <div class="rounded-lg border border-black/[0.06] bg-white p-3">
-                      <div class="mb-1 text-xs text-[#8E8E93]">实际输出</div>
+                    <div class="rounded-lg border border-black/6 bg-surface p-3">
+                      <div class="mb-1 text-xs text-text-tertiary">实际输出</div>
                       <pre class="m-0 font-mono text-[13px]" :class="outputClass(c.status)"
                       >{{ c.actualOutput || c.errorMessage || '无输出' }}</pre>
                     </div>
                   </div>
                 </div>
               </div>
-              <div v-else class="py-10 text-center text-[#8E8E93]">
+              <div v-else class="py-10 text-center text-text-tertiary">
                 点击“运行示例”查看结果
               </div>
             </a-tab-pane>
@@ -359,19 +360,19 @@ function outputClass(status: string) {
                 <!-- eslint-disable-next-line vue/no-unused-vars -->
                 <a-column title="通过" data-index="passedCount" key="passedCount">
                   <template #default="{ record }">
-                    <span class="text-[#1D1D1F]">{{ record.passedCount }}/{{ record.totalCount }}</span>
+                    <span class="text-text">{{ record.passedCount }}/{{ record.totalCount }}</span>
                   </template>
                 </a-column>
                 <!-- eslint-disable-next-line vue/no-unused-vars -->
                 <a-column title="语言" data-index="language" key="language">
                   <template #default="{ text }">
-                    <span class="text-[#6E6E73]">{{ text }}</span>
+                    <span class="text-text-secondary">{{ text }}</span>
                   </template>
                 </a-column>
                 <!-- eslint-disable-next-line vue/no-unused-vars -->
                 <a-column title="提交时间" data-index="createdAt" key="createdAt">
                   <template #default="{ text }">
-                    <span class="text-[#6E6E73]">{{ text }}</span>
+                    <span class="text-text-secondary">{{ text }}</span>
                   </template>
                 </a-column>
               </a-table>
@@ -380,4 +381,5 @@ function outputClass(status: string) {
         </div>
       </div>
     </div>
+  </div>
 </template>

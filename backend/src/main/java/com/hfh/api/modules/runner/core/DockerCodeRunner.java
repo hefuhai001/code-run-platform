@@ -66,7 +66,10 @@ public class DockerCodeRunner {
             DockerExecUtils.copyToContainer(docker, containerId, tarBytes, remotePath);
 
             // 3. 构建并执行命令
-            String argStr = args != null ? String.join(" ", args) : "";
+            String argStr = args != null ? args.stream()
+                    .map(a -> "'" + a.replace("'", "'\\''") + "'")
+                    .reduce((a, b) -> a + " " + b)
+                    .orElse("") : "";
             String cmd = config.buildCommand(baseName, argStr, timeout);
             String output = DockerExecUtils.execCommand(docker, containerId, cmd);
 
