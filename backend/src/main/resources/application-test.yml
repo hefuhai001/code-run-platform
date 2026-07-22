@@ -1,0 +1,68 @@
+# ============================================================
+# 本地开发环境 — 所有连接信息和连接池参数
+# Profile: dev
+# 用法: master,dev 或 worker,dev
+# ============================================================
+
+spring:
+  # RabbitMQ
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASS:guest}
+    
+  # MySQL
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:db_code_runner}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root@123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 50
+      minimum-idle: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+
+  # Redis
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:xsmart2023}
+      database: 0
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 200
+          max-idle: 10
+          min-idle: 0
+
+  mail:
+    host: smtp.163.com
+    port: 994
+    username: 18365404517@163.com
+    password: NPRDDKVXCLILSNQP
+    protocol: smtps
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          ssl:
+            enable: true
+          starttls:
+            enable: true
+        debug: true
+
+# Docker（Worker 专属，Master 忽略此项）
+docker:
+  host: ${DOCKER_HOST:tcp://172.19.75.227:2375}
+  tls-verify: ${DOCKER_TLS_VERIFY:false}
+  container-name: ${DOCKER_CONTAINER:code-workspace}
+  cert-path: ${DOCKER_CERT_PATH:classpath:docker-certs}
+
+geetest:
+  captcha-id: ${GEETEST_CAPTCHA_ID:}
+  captcha-key: ${GEETEST_CAPTCHA_KEY:}
