@@ -110,6 +110,9 @@ code-run-platform/
 ### 1. 进入后端目录
 
 ```bash
+$env:JAVA_HOME = 'C:\Program Files\BellSoft\LibericaJDK-25'
+$env:PATH = "$env:JAVA_HOME\bin;" + $env:PATH
+
 cd backend
 ```
 
