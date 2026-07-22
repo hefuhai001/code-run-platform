@@ -16,7 +16,7 @@ const router = useRouter()
 const userStore = useUserStore()
 
 const navItems = [
-  { path: '/', label: '代码运行', icon: CodeOutlined },
+  { path: '/home', label: '代码运行', icon: CodeOutlined },
   { path: '/questions', label: '题库', icon: BookOutlined },
   { path: '/submissions', label: '提交记录', icon: HistoryOutlined },
 ]
@@ -139,7 +139,7 @@ const DownOutlinedIcon = DownOutlined
 
     <!-- 主内容区 -->
     <main class="min-h-screen pt-[52px]">
-      <slot />
+      <router-view />
     </main>
   </div>
 </template>

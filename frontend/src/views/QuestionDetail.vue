@@ -9,7 +9,6 @@ import {
   ClockCircleOutlined,
   CheckCircleOutlined,
 } from '@ant-design/icons-vue'
-import AppLayout from '../components/AppLayout.vue'
 import CodeEditor from '../components/CodeEditor.vue'
 import {
   getQuestionDetail,
@@ -177,9 +176,8 @@ function outputClass(status: string) {
 </script>
 
 <template>
-  <AppLayout>
-    <div class="mx-auto max-w-7xl p-6">
-      <!-- 页面头部 -->
+  <div class="mx-auto max-w-7xl p-6">
+    <!-- 页面头部 -->
       <div
         class="mb-5 rounded-2xl border border-black/[0.06] bg-white p-4 shadow-sm shadow-black/[0.02]"
       >
@@ -382,5 +380,4 @@ function outputClass(status: string) {
         </div>
       </div>
     </div>
-  </AppLayout>
 </template>

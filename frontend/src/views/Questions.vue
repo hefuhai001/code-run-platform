@@ -3,7 +3,6 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { message, Tag } from 'ant-design-vue'
 import { SearchOutlined, FilterOutlined } from '@ant-design/icons-vue'
-import AppLayout from '../components/AppLayout.vue'
 import { pageQuestions, type Question } from '../api/question.ts'
 
 const router = useRouter()
@@ -77,9 +76,8 @@ const FilterOutlinedIcon = FilterOutlined
 </script>
 
 <template>
-  <AppLayout>
-    <div class="mx-auto max-w-7xl p-6">
-      <!-- 页面标题 -->
+  <div class="mx-auto max-w-7xl p-6">
+    <!-- 页面标题 -->
       <div class="mb-8">
         <h1 class="text-3xl font-bold tracking-tight text-[#1D1D1F]">
           题库
@@ -170,5 +168,4 @@ const FilterOutlinedIcon = FilterOutlined
         />
       </div>
     </div>
-  </AppLayout>
 </template>

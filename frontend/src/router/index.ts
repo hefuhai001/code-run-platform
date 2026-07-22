@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useUserStore } from '../stores/user'
+import AppLayout from '../components/AppLayout.vue'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
 import Home from '../views/Home.vue'
@@ -8,12 +9,19 @@ import QuestionDetail from '../views/QuestionDetail.vue'
 import Submissions from '../views/Submissions.vue'
 
 const routes = [
+  {
+    path: '/',
+    component: AppLayout,
+    redirect: '/home',
+    children: [
+      { path: 'home', name: 'Home', component: Home },
+      { path: 'questions', name: 'Questions', component: Questions },
+      { path: 'question/:id', name: 'QuestionDetail', component: QuestionDetail },
+      { path: 'submissions', name: 'Submissions', component: Submissions },
+    ],
+  },
   { path: '/login', name: 'Login', component: Login, meta: { public: true } },
   { path: '/register', name: 'Register', component: Register, meta: { public: true } },
-  { path: '/', name: 'Home', component: Home },
-  { path: '/questions', name: 'Questions', component: Questions },
-  { path: '/question/:id', name: 'QuestionDetail', component: QuestionDetail },
-  { path: '/submissions', name: 'Submissions', component: Submissions },
 ]
 
 const router = createRouter({

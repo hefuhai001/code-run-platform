@@ -3,7 +3,6 @@ import { ref, onMounted, h } from 'vue'
 import { useRouter } from 'vue-router'
 import { message, Tag, Button } from 'ant-design-vue'
 import { HistoryOutlined, ReloadOutlined } from '@ant-design/icons-vue'
-import AppLayout from '../components/AppLayout.vue'
 import { pageQuestions, listAllSubmissions, type Question, type QuestionSubmission } from '../api/question.ts'
 
 const router = useRouter()
@@ -116,9 +115,8 @@ const ReloadOutlinedIcon = ReloadOutlined
 </script>
 
 <template>
-  <AppLayout>
-    <div class="mx-auto max-w-7xl p-6">
-      <!-- 页面标题 -->
+  <div class="mx-auto max-w-7xl p-6">
+    <!-- 页面标题 -->
       <div class="mb-8 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div
@@ -153,5 +151,4 @@ const ReloadOutlinedIcon = ReloadOutlined
         />
       </div>
     </div>
-  </AppLayout>
 </template>

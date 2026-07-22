@@ -6,7 +6,6 @@ import {
   PlayCircleOutlined,
   ReloadOutlined,
 } from '@ant-design/icons-vue'
-import AppLayout from '../components/AppLayout.vue'
 import CodeEditor from '../components/CodeEditor.vue'
 import { createTask, getTaskResult } from '../api/worker.ts'
 import { getUserInfo } from '../api/auth'
@@ -170,8 +169,7 @@ const ReloadOutlinedIcon = ReloadOutlined
 </script>
 
 <template>
-  <AppLayout>
-    <div class="mx-auto max-w-7xl p-6">
+  <div class="mx-auto max-w-7xl p-6">
       <div class="grid h-[calc(100vh-4.75rem)] grid-cols-1 gap-5 lg:grid-cols-2">
         <!-- 左侧编辑器 -->
         <div
@@ -254,5 +252,4 @@ const ReloadOutlinedIcon = ReloadOutlined
         </div>
       </div>
     </div>
-  </AppLayout>
 </template>
