@@ -80,7 +80,7 @@ services:
     ports:
       - "${MASTER_PORT:-8080}:8080"
     environment:
-      SPRING_PROFILES_ACTIVE: master,dev
+      SPRING_PROFILES_ACTIVE: master,prod
       RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
       RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
       RABBITMQ_USER: ${RABBITMQ_USER:-guest}
@@ -96,9 +96,9 @@ services:
     volumes:
       - ./backend/target/app.jar:/app/app.jar:ro
       - ./backend/src/main/resources/application.yml:/app/config/application.yml:ro
-      - ./backend/src/main/resources/application-dev.yml:/app/config/application-dev.yml:ro
+      - ./backend/src/main/resources/application-prod.yml:/app/config/application-prod.yml:ro
       - ./backend/src/main/resources/application-master.yml:/app/config/application-master.yml:ro
-    command: [ "sh", "-c", "java -jar -Dspring.profiles.active=${SPRING_PROFILES_ACTIVE} app.jar" ]
+    command: [ "java", "-jar", "app.jar" ]
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -116,7 +116,7 @@ services:
     hostname: worker
     working_dir: /app
     environment:
-      SPRING_PROFILES_ACTIVE: worker,dev
+      SPRING_PROFILES_ACTIVE: worker,prod
       SERVER_PORT: 8081
       RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
       RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
@@ -139,9 +139,9 @@ services:
     volumes:
       - ./backend/target/app.jar:/app/app.jar:ro
       - ./backend/src/main/resources/application.yml:/app/config/application.yml:ro
-      - ./backend/src/main/resources/application-dev.yml:/app/config/application-dev.yml:ro
+      - ./backend/src/main/resources/application-prod.yml:/app/config/application-prod.yml:ro
       - ./backend/src/main/resources/application-worker.yml:/app/config/application-worker.yml:ro
-    command: [ "sh", "-c", "java -jar -Dspring.profiles.active=${SPRING_PROFILES_ACTIVE} app.jar" ]
+    command: [ "java", "-jar", "app.jar" ]
     depends_on:
       rabbitmq:
         condition: service_healthy
