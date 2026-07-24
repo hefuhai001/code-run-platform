@@ -78,6 +78,9 @@ docker --version
 docker run -d --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root@XH2001! -e MYSQL_DATABASE=db_code_runner mysql:8.0
 docker run -d --name redis -p 6379:6379 redis:7
 docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3.13-management
+
+docker buildx build --output type=local,dest=./frontend ./frontend
+docker buildx build --output type=local,dest=./backend/target ./backend
 ```
 
 > 注意：Docker 远程 API 默认不开启，Worker 需要访问 `tcp://host:2375`。本地开发可参考后端 `README.md` 中的 Docker 配置说明。

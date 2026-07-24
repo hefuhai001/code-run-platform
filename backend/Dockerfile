@@ -1,30 +1,20 @@
-# 阶段一：Maven 构建
+# syntax=docker/dockerfile:1
+
+# 阶段一：使用 maven 基础镜像编译 jar
 FROM maven:3.9-eclipse-temurin-25-alpine AS builder
 
 WORKDIR /build
 
-# 复制 pom 并下载依赖，提高缓存命中率
 COPY pom.xml ./
-RUN mvn dependency:go-offline -q || true
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn dependency:go-offline -q || true
 
-# 复制源码并打包
 COPY src ./src
-RUN mvn clean package -DskipTests -q
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn clean package -DskipTests -q
 
-# 阶段二：运行镜像
-FROM eclipse-temurin:25-jre-alpine
+RUN cp /build/target/backend-*.jar /app.jar
 
-WORKDIR /app
-
-# 创建非 root 用户
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
-
-# 复制 jar 包并设置权限
-COPY --from=builder /build/target/backend-*.jar app.jar
-RUN chown appuser:appgroup app.jar
-
-USER appuser
-
-EXPOSE 8080
-
-ENTRYPOINT ["sh", "-c", "java -jar -Dspring.profiles.active=${SPRING_PROFILES_ACTIVE} app.jar"]
+# 阶段二：仅保留产物，导出体积极小
+FROM scratch
+COPY --from=builder /app.jar /app.jar
