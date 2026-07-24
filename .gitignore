@@ -55,7 +55,6 @@ dist
 dist-ssr/
 dist-ssr
 *.local
-.env
 .env.local
 .env.*.local
 .vite/
